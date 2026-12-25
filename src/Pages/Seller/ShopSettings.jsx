@@ -95,7 +95,6 @@ const ShopSettings = () => {
           autoAccept,
           pickupNote,
           delivery: { enabled: delivery.enabled, fee: Number(delivery.fee) || 0, radiusKm: delivery.radiusKm },
-          // Pictures are sent only when they were changed
           ...(logo !== saved.logo && { logo }),
           ...(cover !== saved.cover && { cover }),
         },

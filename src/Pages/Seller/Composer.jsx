@@ -24,7 +24,6 @@ const titles = [
   { title: 'When can it be collected?', subtitle: 'And a few things that keep people safe.' },
 ];
 
-// The card buyers will see, built from what has been typed so far
 const previewOf = (form, business, now) => {
   const { from, until } = scheduleOf(form, business, now);
   const selling = form.mode === 'sell';
@@ -60,7 +59,6 @@ const ComposerForm = ({ listing, editing, type, previous }) => {
   const { key } = useLocation();
   const now = useNow(30000);
   const [form, setForm] = useState(() => initialForm({ business, listing, editing, type }));
-  // A copied post only needs new times, so it opens there
   const [[step, direction], setStep] = useState([listing && !editing ? 2 : 0, 1]);
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
@@ -75,7 +73,6 @@ const ComposerForm = ({ listing, editing, type, previous }) => {
   const leave = () => (key === 'default' ? navigate('/seller', { replace: true }) : navigate(-1));
 
   const publish = async () => {
-    // Earlier steps are checked again, as times move on
     for (const earlier of [0, 1, 2]) {
       const found = validateStep(earlier, form, business, Date.now());
       if (Object.keys(found).length) {
@@ -163,7 +160,6 @@ const Composer = () => {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
   const sourceId = id ?? searchParams.get('from');
-  // Always fresh, so an edit starts from the current numbers
   const { data: listings } = useLiveData(getMyListings, 600000);
 
   if (sourceId && !listings) return <Loader />;
@@ -173,7 +169,6 @@ const Composer = () => {
     return <EmptyState icon8="box" title="That post was not found" action={<Button size="medium" label="Back to my food" action={() => navigate('/seller/listings')} />} />;
   }
 
-  // The latest post of each name, offered for one tap reposting
   const previous = [...new Map((listings ?? []).toReversed().map((item) => [item.title.toLowerCase(), item])).values()].toReversed().slice(0, 8);
   const type = searchParams.get('type');
 

@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { hoverGrow } from '../../Utils/Motion';
 import Icon8 from '../Cards/Icon8';
 
-// Pills to pick from. With `multiple`, value is a list.
 const Chips = ({ label, hideLabel = false, options, value, onChange, multiple = false, scroll = false, error }) => {
   const isChosen = (option) => (multiple ? value.includes(option) : value === option);
 

@@ -41,7 +41,6 @@ const messages = {
 
 const messageFor = ({ status, fulfillment }) => (status === 'accepted' && fulfillment === 'delivery' ? 'Your food is set aside. Give your code to the person delivering.' : messages[status]);
 
-// Where the order is, step by step
 const Timeline = ({ order }) => {
   const steps = STEPS[order.fulfillment];
   const current = order.status === 'completed' ? steps.length - 1 : steps.findIndex((step) => step.status === order.status);

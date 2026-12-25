@@ -25,7 +25,6 @@ const options = [
   { value: 'delivery', label: 'Delivery', icon: Bike },
 ];
 
-// One bubble per shop, showing its cheapest food
 const groupByShop = (listings) => {
   const groups = new Map();
   for (const item of listings) {

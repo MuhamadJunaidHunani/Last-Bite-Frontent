@@ -19,7 +19,6 @@ export default function UserProvider({ children }) {
         const response = await getUserDetail();
         dispatch(setUser(response.data));
       } catch (error) {
-        // Only a rejected token logs out; a network problem keeps it for next time
         if (error.response?.status === 401) dispatch(setLogout());
         else toast.error(getErrorMessage(error), { toastId: 'session' });
       } finally {

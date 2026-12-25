@@ -6,7 +6,6 @@ import Field from './Field';
 const fees = [0, 50, 100, 150, 200];
 const distances = [2, 5, 10, 15, 25];
 
-// value: { enabled, fee, radiusKm }
 const DeliveryFields = ({ value, onChange, error }) => {
   const set = (name, next) => onChange({ ...value, [name]: next });
 

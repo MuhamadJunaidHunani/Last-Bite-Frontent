@@ -2,7 +2,6 @@ import clsx from 'clsx';
 import { motion } from 'framer-motion';
 import { spring } from '../../Utils/Motion';
 
-// Square button with one icon. `count` shows a small badge.
 const IconButton = ({ label, onClick, count = 0, className = '', children, ...props }) => {
   return (
     <motion.button

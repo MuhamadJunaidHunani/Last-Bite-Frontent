@@ -8,10 +8,8 @@ import Price from './Price';
 import { ReasonLine } from './ReasonTag';
 import Urgency from './Urgency';
 
-// The post card: why it is here and how long is left on top, the food underneath
 const FoodRow = ({ listing, showShop = true, preview = false }) => {
   const { _id, photo, category, title, seller, distanceKm, remaining, unit, reasonNote, preparedAt } = listing;
-  // The preview on the seller's side has no bag around it
   const cart = useCart();
   const inCart = preview ? 0 : cart.quantityOf(_id);
   const to = `/food/${_id}`;

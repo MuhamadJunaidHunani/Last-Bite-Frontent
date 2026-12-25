@@ -4,7 +4,6 @@ import { setLogout } from './UserSlice';
 export const CART_KEY = 'LB_CART';
 const empty = { shop: null, items: [] };
 
-// The cart survives a reload
 const saved = () => {
   try {
     return JSON.parse(localStorage.getItem(CART_KEY)) ?? empty;
@@ -15,7 +14,6 @@ const saved = () => {
 
 const limitFor = (listing) => Math.min(listing.maxPerOrder, listing.remaining);
 
-// One shop per order: adding from another shop starts a new cart
 export const cartSlice = createSlice({
   name: 'cart',
   initialState: saved,
@@ -35,7 +33,6 @@ export const cartSlice = createSlice({
       else state.items = state.items.filter((item) => item.listing._id !== id);
       if (!state.items.length) state.shop = null;
     },
-    // Brings prices and stock up to date, and drops what has gone
     syncCart: (state, { payload: listings }) => {
       state.items = state.items.flatMap((item) => {
         const listing = listings.find((entry) => entry._id === item.listing._id);

@@ -9,7 +9,6 @@ import UserProvider from './Components/Layout/UserProvider';
 import Loader from './Components/Loaders/Loader';
 import { ROLES } from './Enums/Roles';
 
-// Each screen is downloaded when first opened, so the app starts quickly
 const Login = lazy(() => import('./Pages/Auth/Login'));
 const BuyerSignup = lazy(() => import('./Pages/Auth/BuyerSignup'));
 const SellerOnboarding = lazy(() => import('./Pages/Auth/SellerOnboarding'));

@@ -37,7 +37,6 @@ const Profile = () => {
     { label: 'Orders', value: stats?.orders ?? '–', icon8: 'receipt' },
   ];
 
-  // Signs out with a full page load, so the sign-in guard cannot redirect on the way
   const sell = () => {
     localStorage.removeItem('JWT_TOKEN');
     localStorage.removeItem(CART_KEY);

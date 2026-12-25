@@ -10,7 +10,6 @@ import Icon8 from '../Cards/Icon8';
 const cuts = [30, 50, 70];
 const limits = [1, 2, 5, 10];
 
-// Step 2: how much there is and what it costs
 const StepPrice = ({ form, set, errors }) => {
   const usual = Number(form.originalPrice);
   const price = Number(form.price);

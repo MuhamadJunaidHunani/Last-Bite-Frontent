@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { useId } from 'react';
 import { spring } from '../../Utils/Motion';
 
-// A row of tabs with a pill that slides to the chosen one
 const Segmented = ({ options, value, onChange, label }) => {
   const id = useId();
 

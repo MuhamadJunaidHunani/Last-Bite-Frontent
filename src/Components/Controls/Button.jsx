@@ -25,7 +25,6 @@ const Button = ({ label, icon = null, variant = 'solid', size = 'large', type = 
       type={type}
       onClick={action}
       disabled={inactive}
-      // No CSS transform transitions here: they would fight the animation
       className={clsx('flex items-center justify-center gap-2 font-bold cursor-pointer transition-[filter,border-color,background-color] disabled:cursor-not-allowed disabled:opacity-60', variants[variant], sizes[size], className)}
       {...props}
     >

@@ -4,7 +4,6 @@ import { Circle, MapContainer, Marker, TileLayer } from 'react-leaflet';
 import { pinIcon } from './icons';
 import { TILES } from './mapSettings';
 
-// A small, still picture of where something is. Shows only the area when the address is private.
 const MiniMap = ({ place, className = 'h-36' }) => {
   if (place?.lat == null) return null;
   const point = [place.lat, place.lng];

@@ -42,13 +42,11 @@ const quickChoices = [
 const matches = {
   all: () => true,
   near: (item) => item.distanceKm != null && item.distanceKm <= NEAR_KM,
-  // Within a day, whether that is closing time or the date on the pack
   expiring: (item, now) => new Date(item.availableUntil) - now <= 24 * 3600000,
   free: (item) => item.price === 0,
   delivery: (item) => item.delivery,
 };
 
-// The most useful thing first: an order that still needs collecting
 const ActiveOrder = ({ order }) => (
   <MotionLink {...lift} to={`/orders/${order._id}`} className="mt-4 flex items-center gap-3 rounded-2xl border-2 border-accent bg-primary p-3">
     <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-xl bg-card text-2xl">

@@ -9,7 +9,6 @@ import Button from '../Controls/Button';
 import { pinIcon } from './icons';
 import { DEFAULT_CENTER, TILES } from './mapSettings';
 
-// Moves the map when the point changes, and keeps it sized while sheets and steps animate
 const Follow = ({ point }) => {
   const map = useMap();
 
@@ -31,7 +30,6 @@ const Click = ({ onPick }) => {
   return null;
 };
 
-// Choose a point: use the phone's location, tap the map, or drag the pin
 const MapPicker = ({ value, onChange, className = 'h-52' }) => {
   const [locating, setLocating] = useState(false);
 

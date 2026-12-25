@@ -1,8 +1,9 @@
+import clsx from 'clsx';
 import { motion } from 'framer-motion';
 import { ArrowRight, Lock, Mail, Store } from 'lucide-react';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { loginUser } from '../../Apis/User';
 import Button from '../../Components/Controls/Button';
@@ -12,16 +13,17 @@ import { validateLogin } from '../../Helpers/Validate';
 import { setUser } from '../../Redux/Slices/UserSlice';
 import { hoverGrow, pageVariants } from '../../Utils/Motion';
 
-// Filled in by "npm run seed" in the backend. Shown in development only.
+const DEMO_PASSWORD = 'demo1234';
 const demoAccounts = [
-  { label: 'Customer', email: 'demo.buyer@example.com' },
-  { label: 'Bakery', email: 'demo.bakery@example.com' },
-  { label: 'Wedding hall', email: 'demo.hall@example.com' },
+  { id: 'customer', label: 'Customer', email: 'demo.buyer@example.com' },
+  { id: 'seller', label: 'Seller (bakery)', email: 'demo.bakery@example.com' },
+  { id: 'donor', label: 'Donor (wedding hall)', email: 'demo.hall@example.com' },
 ];
 
 const Login = () => {
   const dispatch = useDispatch();
-  const [form, setForm] = useState({ email: '', password: '' });
+  const [params] = useSearchParams();
+  const [form, setForm] = useState(() => ({ email: (demoAccounts.find((account) => account.id === params.get('as')) ?? demoAccounts[0]).email, password: DEMO_PASSWORD }));
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
@@ -29,6 +31,11 @@ const Login = () => {
     const { name, value } = event.target;
     setForm((current) => ({ ...current, [name]: value }));
     setErrors((current) => ({ ...current, [name]: undefined }));
+  };
+
+  const fill = (account) => {
+    setForm({ email: account.email, password: DEMO_PASSWORD });
+    setErrors({});
   };
 
   const submit = async (values) => {
@@ -39,7 +46,6 @@ const Login = () => {
       setLoading(true);
       const response = await loginUser(values);
       localStorage.setItem('JWT_TOKEN', response.token);
-      // PublicRoutes sends the user to the right place for their account
       dispatch(setUser(response.data));
     } catch (error) {
       toast.error(getErrorMessage(error));
@@ -52,16 +58,30 @@ const Login = () => {
       <h1 className="text-3xl font-extrabold">Welcome back</h1>
       <p className="mt-1 text-sm text-lText">Sign in to rescue food near you, or to run your shop.</p>
 
+      <div className="mt-5 rounded-2xl bg-card p-3">
+        <p className="text-xs font-bold">No sign up needed. Pick an account and press Sign in.</p>
+        <div role="radiogroup" aria-label="Ready-made account" className="mt-2 flex flex-wrap gap-2">
+          {demoAccounts.map((account) => {
+            const selected = form.email === account.email;
+            return (
+              <button key={account.id} type="button" role="radio" aria-checked={selected} disabled={loading} onClick={() => fill(account)} className={clsx('h-9 rounded-full border px-3 text-xs font-bold cursor-pointer', selected ? 'border-accent bg-accent text-primary' : 'border-border bg-primary')}>
+                {account.label}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
       <form
         noValidate
         onSubmit={(event) => {
           event.preventDefault();
           submit(form);
         }}
-        className="mt-6 space-y-4"
+        className="mt-4 space-y-4"
       >
-        <Field name="email" type="email" label="Email" autoComplete="email" prefix={<Mail size={18} />} value={form.email} onChange={change} error={errors.email} />
-        <Field name="password" type="password" label="Password" autoComplete="current-password" prefix={<Lock size={18} />} value={form.password} onChange={change} error={errors.password} />
+        <Field name="email" type="email" label="Email" placeholder="you@example.com" autoComplete="email" prefix={<Mail size={18} />} value={form.email} onChange={change} error={errors.email} />
+        <Field name="password" type="password" label="Password" placeholder="Enter your password" autoComplete="current-password" prefix={<Lock size={18} />} value={form.password} onChange={change} error={errors.password} />
         <Button type="submit" label="Sign in" loading={loading} />
       </form>
 
@@ -83,17 +103,6 @@ const Login = () => {
         </motion.div>
         <p className="mt-2 text-xs text-lText">For restaurants, halls, bakeries, stores and homes</p>
       </section>
-
-      {import.meta.env.DEV && (
-        <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs text-lText">
-          Demo:
-          {demoAccounts.map((account) => (
-            <button key={account.email} type="button" disabled={loading} onClick={() => submit({ email: account.email, password: 'demo1234' })} className="rounded-full border border-border px-3 py-1 font-bold text-secondary cursor-pointer hover:bg-card">
-              {account.label}
-            </button>
-          ))}
-        </div>
-      )}
     </motion.div>
   );
 };

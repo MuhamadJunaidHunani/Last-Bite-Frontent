@@ -33,10 +33,8 @@ const FilterForm = ({ open, onClose, filters, q, onApply }) => {
   const [count, setCount] = useState(null);
   const query = useDebounced(toQuery(draft, q).toString(), 250);
 
-  // Free food has no price or discount to ask about, so those answers are dropped too
   const set = (key) => (value) => setDraft((current) => ({ ...current, [key]: value, ...(key === 'mode' && value === 'donate' && { maxPrice: '', minDiscount: '' }) }));
 
-  // The button says how many results the choices would give
   useEffect(() => {
     if (!open) return;
     let active = true;

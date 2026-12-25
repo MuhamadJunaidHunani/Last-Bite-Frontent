@@ -15,7 +15,6 @@ const StepButton = ({ label, onClick, disabled, size, children }) => (
   </motion.button>
 );
 
-// value may be '' while the number is being typed
 const Stepper = ({ value, min = 1, max = 10000, onChange, size = 'small', label = 'Quantity' }) => {
   const clamp = (number) => Math.min(max, Math.max(min, number));
 

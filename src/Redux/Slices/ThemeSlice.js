@@ -1,7 +1,6 @@
 import { createSlice } from '@reduxjs/toolkit';
 
 const initialState = {
-  // index.html has already set this class from the saved choice or the system setting
   mode: document.documentElement.classList.contains('dark') ? 'dark' : 'light',
 };
 

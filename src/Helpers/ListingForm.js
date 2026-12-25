@@ -1,5 +1,3 @@
-// The "share food" form: its starting values, times, checks and what is sent to the server.
-// The limits here mirror Utils/ListingSchemas.js in the backend.
 import { businessType } from '../Enums/BusinessTypes';
 import { category } from '../Enums/Categories';
 import { formatHour } from './Format';
@@ -31,7 +29,6 @@ export const BEST_BEFORE = [
 
 const pad = (number) => String(number).padStart(2, '0');
 
-// Values for date and time inputs, in the user's own time zone
 export const toDateTimeInput = (value) => {
   const date = new Date(value);
   return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
@@ -41,7 +38,6 @@ export const dateAfter = (days, now) => toDateInput(now + days * DAY);
 
 const endOfDay = (date) => new Date(`${date}T23:59:00`);
 
-// The next time the shop closes after `from`
 const nextClosing = (close, from) => {
   const date = new Date(from);
   date.setHours(Number(close.slice(0, 2)), Number(close.slice(3)), 0, 0);
@@ -64,7 +60,6 @@ export const scheduleOf = (form, business, now) => {
   return { from, until };
 };
 
-// Ready made choices for "until when", leaving out ones that are too long for this kind of food
 export const untilOptions = (form, business, now) => {
   const { presets = [], maxHours } = category(form.category);
   const from = startOf(form, now);
@@ -94,7 +89,6 @@ export const blankForm = (business) => ({
   photo: null,
   unit: '',
   quantity: 5,
-  // Halls, caterers and homes usually give food away
   mode: ['wedding_hall', 'caterer', 'home_kitchen'].includes(business.category) ? 'donate' : 'sell',
   price: '',
   originalPrice: '',
@@ -113,7 +107,6 @@ export const blankForm = (business) => ({
   safety: false,
 });
 
-// Picking the kind of food also picks sensible units and timing
 export const withCategory = (form, value, business) => {
   const next = { ...form, category: value, unit: category(value).unit, bestBefore: '', cooked: '' };
   const options = untilOptions(next, business, Date.now()).map((option) => option.value);
@@ -128,7 +121,6 @@ const fromListing = (listing, business, editing) => {
   return {
     ...base,
     reason: listing.reason ?? '',
-    // A note is about one occasion, so it is only kept while changing that same post
     reasonNote: editing ? (listing.reasonNote ?? '') : '',
     title: listing.title,
     description: listing.description ?? '',
@@ -143,7 +135,6 @@ const fromListing = (listing, business, editing) => {
     pickupNote: listing.pickupNote ?? '',
     tags: listing.tags,
     delivery: listing.delivery,
-    // Times are kept only when changing a live post; a new post needs new ones
     ...(editing && {
       until: 'custom',
       untilAt: toDateTimeInput(listing.availableUntil),
@@ -156,7 +147,6 @@ const fromListing = (listing, business, editing) => {
   };
 };
 
-// What the screen opens with: a copy of a post, a quick start, or empty
 export const initialForm = ({ business, listing, editing, type }) => {
   if (listing) return fromListing(listing, business, editing);
 
@@ -224,7 +214,6 @@ export const toPayload = (form, business, now) => {
   const { from, until } = scheduleOf(form, business, now);
   const selling = form.mode === 'sell';
   const quantity = Number(form.quantity);
-  // A new picture is sent as data, a kept one by its id
   const picture = !form.photo ? { photo: null } : form.photo.startsWith('data:') ? { photo: form.photo } : { photoId: form.photo };
 
   return {

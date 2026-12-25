@@ -29,7 +29,6 @@ const ShopPage = () => {
   const now = useNow(60000);
   const fetcher = useCallback(() => getShop(id), [id]);
   const { data: shop, status, reload } = useLiveData(fetcher, 20000, `shop:${id}`);
-  // What the heart shows while the server catches up
   const [saved, setSaved] = useState(null);
 
   const back = () => (key === 'default' ? navigate('/', { replace: true }) : navigate(-1));
@@ -72,7 +71,7 @@ const ShopPage = () => {
         toast.success('Link copied');
       }
     } catch {
-      // Closing the share menu is not an error
+      return;
     }
   };
 

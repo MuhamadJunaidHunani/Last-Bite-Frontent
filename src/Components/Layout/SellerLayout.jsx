@@ -102,11 +102,9 @@ const SellerLayout = () => {
   const news = useNotifications();
   const { data: orders, reload: reloadOrders } = useLiveData(getOrders, 10000, `orders:${user._id}`);
   const openOrders = (orders ?? []).filter((order) => OPEN_STATUSES.includes(order.status)).length;
-  // Forms have their own button at the bottom
   const focused = pathname === '/seller/new' || pathname.endsWith('/edit');
   const latestNews = news.items?.[0]?._id;
 
-  // A new message usually means an order changed
   useEffect(() => {
     if (latestNews) reloadOrders();
   }, [latestNews, reloadOrders]);

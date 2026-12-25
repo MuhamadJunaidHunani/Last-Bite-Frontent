@@ -10,7 +10,6 @@ const label = (milliseconds) => {
   return `${Math.ceil(minutes / 1440)} days left`;
 };
 
-// How long this can still be collected. Turns amber in the last two hours.
 const TimeBadge = ({ from, until, className = '' }) => {
   const now = useNow(15000);
   const left = new Date(until) - now;

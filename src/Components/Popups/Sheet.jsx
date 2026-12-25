@@ -6,7 +6,6 @@ import { createPortal } from 'react-dom';
 
 const sizes = { small: 'sm:max-w-sm', medium: 'sm:max-w-md', large: 'sm:max-w-2xl' };
 
-// Slides up from the bottom on phones, a centred dialog on larger screens
 const Sheet = ({ open, onClose, title, subtitle, footer, size = 'medium', children }) => {
   const panel = useRef(null);
   const close = useRef(onClose);

@@ -1,7 +1,7 @@
 import { Lock, Mail, Phone, Store, UserRound } from 'lucide-react';
 import { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { signupUser } from '../../Apis/User';
 import ShopCard from '../../Components/Cards/ShopCard';
@@ -124,18 +124,22 @@ const SellerOnboarding = () => {
   const type = businessType(form.category);
   const chooseType = (value) => {
     set('category', value);
-    // Homes usually want to say yes to each request first
     set('autoAccept', value !== 'home_kitchen');
   };
 
   return (
     <Wizard step={step} total={steps.length} direction={direction} {...steps[step]} onBack={back} onSubmit={next} busy={loading} nextLabel={step === steps.length - 1 ? 'Create my shop' : 'Continue'}>
       {step === 0 && (
-        <div role="radiogroup" aria-label="Business type" className="grid grid-cols-3 gap-2.5">
-          {BUSINESS_TYPES.map((item) => (
-            <ChoiceCard key={item.value} icon8={item.icon8} title={item.label} description={item.hint} selected={form.category === item.value} onClick={() => chooseType(item.value)} />
-          ))}
-        </div>
+        <>
+          <Link to="/login?as=seller" className="block rounded-2xl bg-card p-3 text-center text-sm font-bold text-accent">
+            Just looking? Open the ready-made shop account
+          </Link>
+          <div role="radiogroup" aria-label="Business type" className="grid grid-cols-3 gap-2.5">
+            {BUSINESS_TYPES.map((item) => (
+              <ChoiceCard key={item.value} icon8={item.icon8} title={item.label} description={item.hint} selected={form.category === item.value} onClick={() => chooseType(item.value)} />
+            ))}
+          </div>
+        </>
       )}
 
       {step === 1 && (

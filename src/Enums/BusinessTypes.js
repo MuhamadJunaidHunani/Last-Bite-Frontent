@@ -1,5 +1,3 @@
-// Every kind of place that can share food. Must match BUSINESS_TYPES in the backend (Utils/Constants.js).
-// `categories` are offered first when this kind of shop posts food.
 export const BUSINESS_TYPES = [
   { value: 'restaurant', label: 'Restaurant', icon8: 'restaurant', hint: 'Cooked meals', categories: ['meals', 'surprise', 'snacks', 'drinks'] },
   { value: 'fast_food', label: 'Fast food', icon8: 'burger', hint: 'Burgers, pizza, rolls', categories: ['snacks', 'meals', 'surprise', 'drinks'] },

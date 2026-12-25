@@ -7,7 +7,6 @@ export default defineConfig({
   build: {
     rolldownOptions: {
       output: {
-        // Libraries that rarely change get their own files, so browsers can keep them
         codeSplitting: {
           groups: [
             { name: 'react', test: /node_modules[\\/](react|react-dom|react-router|react-router-dom|scheduler)[\\/]/ },

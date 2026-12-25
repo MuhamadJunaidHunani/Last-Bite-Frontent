@@ -22,12 +22,10 @@ const reasons = {
   cancelled: ['Customer did not come', 'Food is no longer good', 'We cannot deliver'],
 };
 
-// An order as the shop sees it, with the next step one tap away
 const SellerOrderCard = ({ order, onChanged, highlighted = false }) => {
   const now = useNow(30000);
   const [busy, setBusy] = useState(null);
   const [codeOpen, setCodeOpen] = useState(false);
-  // "rejected" or "cancelled" while asking for the reason
   const [asking, setAsking] = useState(null);
   const [reason, setReason] = useState('');
 

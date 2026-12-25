@@ -10,7 +10,6 @@ const points = [
   [CalendarClock, 'Groceries close to expiry at a fraction of the price'],
 ];
 
-// Signed-out screens: the idea on the left (large screens), the form on the right
 const AuthFrame = () => (
   <div className="min-h-screen lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
     <aside className="sticky top-0 hidden h-screen flex-col justify-between bg-card p-12 lg:flex">

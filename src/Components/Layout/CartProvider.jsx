@@ -6,7 +6,6 @@ import { addToCart } from '../../Redux/Slices/CartSlice';
 import Button from '../Controls/Button';
 import Sheet from '../Popups/Sheet';
 
-// Adding to the cart goes through here, so a cart never mixes two shops
 const CartProvider = ({ children }) => {
   const { shop, items } = useSelector((state) => state.cart);
   const dispatch = useDispatch();
@@ -25,7 +24,6 @@ const CartProvider = ({ children }) => {
     return {
       quantityOf,
       add: (listing, quantity) => {
-        // Without a quantity, one more is added each time
         const amount = quantity ?? quantityOf(listing._id) + 1;
         if (amount > Math.min(listing.maxPerOrder, listing.remaining)) return toast.info(`That is the most you can get of ${listing.title}`, { toastId: 'limit' });
         if (shop && shop._id !== listing.seller._id) return setPending({ listing, quantity: amount });

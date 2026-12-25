@@ -1,5 +1,3 @@
-// Kinds of food. Must match FOOD_CATEGORIES and MAX_HOURS in the backend (Utils/Constants.js).
-// timing "expiry": packed food with a date on it. timing "countdown": to be collected within hours or days.
 export const CATEGORIES = [
   { value: 'surprise', label: 'Surprise bags', icon8: 'gift', tint: '#f1e3c4', unit: 'bags', timing: 'countdown', maxHours: 24, presets: ['1h', '2h', '4h', 'close'], names: ['Bakery surprise bag', 'Dinner surprise box', 'Mixed snack bag'] },
   { value: 'meals', label: 'Cooked meals', icon8: 'meal', tint: '#f8dfbf', unit: 'plates', timing: 'countdown', maxHours: 12, presets: ['1h', '2h', '4h', '8h', 'close'], names: ['Chicken biryani', 'Qorma with naan', 'Daal chawal', 'Chicken karahi'] },
@@ -20,7 +18,6 @@ export const category = (value) => CATEGORIES.find((item) => item.value === valu
 
 export const UNITS = ['portions', 'plates', 'items', 'boxes', 'bags', 'packs', 'dozen', 'kg', 'litres'];
 
-// The units that make sense first for each kind of food
 export const unitsFor = (value) => {
   const likely = { meals: ['plates', 'portions', 'boxes', 'kg'], surprise: ['bags', 'boxes'], bread: ['items', 'dozen', 'packs'], sweets: ['boxes', 'kg', 'items'], dairy: ['litres', 'packs', 'items', 'dozen', 'kg'], fruit_veg: ['kg', 'bags', 'dozen', 'boxes'], drinks: ['packs', 'items', 'litres'], meat: ['kg', 'packs'] };
   return likely[value] ?? ['items', 'packs', 'boxes', 'dozen', 'kg'];

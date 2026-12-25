@@ -1,7 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-// A titled row that scrolls sideways
 const Rail = ({ title, subtitle, to, children }) => (
   <section className="mt-7">
     <div className="flex items-end justify-between gap-3">

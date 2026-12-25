@@ -16,15 +16,12 @@ const describe = {
   dairy: 'Brand, size and how it has been kept',
 };
 
-// Step 1: what the food is
 const StepFood = ({ form, set, errors, business, onCategory, previous, onReuse }) => {
   const own = businessType(business.category).categories;
   const [showAll, setShowAll] = useState(() => Boolean(form.category) && !own.includes(form.category));
-  // The shop's usual kinds first, in their usual order
   const ordered = [...own.map((value) => category(value)), ...CATEGORIES.filter((item) => !own.includes(item.value))];
   const shown = showAll ? ordered : ordered.slice(0, own.length);
   const names = category(form.category).names;
-  // The likely reasons for this kind of seller; the rest are one tap away
   const reasons = reasonsFor(business.category);
   const [showReasons, setShowReasons] = useState(() => Boolean(form.reason) && reasons.findIndex((item) => item.value === form.reason) > 2);
 

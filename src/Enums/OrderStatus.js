@@ -11,7 +11,6 @@ export const STATUS = {
   expired: { buyer: 'Expired', seller: 'Expired', tone: 'bad', icon8: 'expired' },
 };
 
-// The path an order follows, shown as a timeline
 export const STEPS = {
   pickup: [
     { status: 'placed', label: 'Order placed' },

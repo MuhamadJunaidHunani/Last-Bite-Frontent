@@ -79,7 +79,7 @@ const FoodDetail = () => {
         toast.success('Link copied');
       }
     } catch {
-      // Closing the share menu is not an error
+      return;
     }
   };
 

@@ -1,7 +1,5 @@
 import { AlarmClock, CalendarClock, CalendarX2, CookingPot, Layers, PackageOpen, PartyPopper, Salad, Store } from 'lucide-react';
 
-// Why food is going cheap or free. Buyers see this before anything else.
-// The backend has the same keys in Utils/Constants.js.
 export const REASONS = [
   { value: 'closing_time', label: 'Shop is closing', chip: 'Closing time', Icon: Store, explain: 'It will not be sold after closing today.' },
   { value: 'unsold_today', label: 'Made today, not sold', chip: 'Unsold today', Icon: AlarmClock, explain: 'Today’s batch did not all sell. It will not be as fresh tomorrow.' },
@@ -16,7 +14,6 @@ export const REASONS = [
 
 export const reasonOf = (value) => REASONS.find((item) => item.value === value);
 
-// The likely reasons for each kind of seller come first
 const LIKELY = {
   wedding_hall: ['event_leftover', 'extra_cooked', 'cancelled_order'],
   caterer: ['event_leftover', 'extra_cooked', 'cancelled_order'],

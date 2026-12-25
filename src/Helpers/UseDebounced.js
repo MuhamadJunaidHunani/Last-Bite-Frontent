@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 
-// Waits until typing stops
 const useDebounced = (value, delay = 300) => {
   const [debounced, setDebounced] = useState(value);
 

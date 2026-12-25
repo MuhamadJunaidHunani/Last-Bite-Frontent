@@ -4,7 +4,6 @@ import useOpenSession from '../../Helpers/UseOpenSession';
 import Button from '../Controls/Button';
 import Sheet from './Sheet';
 
-// The customer reads out their 4 digits to prove the food reached the right person
 const CodeForm = ({ open, onClose, onConfirm, loading, customer }) => {
   const [code, setCode] = useState('');
 

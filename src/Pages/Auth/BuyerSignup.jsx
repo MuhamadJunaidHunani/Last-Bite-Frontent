@@ -48,7 +48,6 @@ const BuyerSignup = () => {
       dispatch(setUser(response.data));
     } catch (error) {
       toast.error(getErrorMessage(error));
-      // A taken email is fixed on the first screen
       if (error.response?.status === 409) go(0);
       setLoading(false);
     }

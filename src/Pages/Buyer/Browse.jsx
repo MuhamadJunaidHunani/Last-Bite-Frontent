@@ -48,7 +48,6 @@ const Browse = () => {
   const filters = parseFilters(searchParams);
   const q = searchParams.get('q') ?? '';
 
-  // Waits for typing to stop before asking the server
   const query = useDebounced(toQuery(filters, q).toString(), 300);
   const fetcher = useCallback(() => getListings(Object.fromEntries(new URLSearchParams(query))), [query]);
   const { data, loading } = useLiveData(fetcher, 30000, `browse:${user._id}:${query}`);

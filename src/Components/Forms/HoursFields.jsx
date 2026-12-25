@@ -1,6 +1,5 @@
 import Field from './Field';
 
-// Opening hours; closing after midnight is fine. The time boxes bring their own clock icon.
 const HoursFields = ({ value, onChange, error }) => (
   <div>
     <p className="mb-2 text-sm font-bold">Opening hours</p>

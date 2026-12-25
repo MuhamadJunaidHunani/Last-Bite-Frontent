@@ -3,12 +3,10 @@ import { ArrowLeft } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import IconButton from '../Controls/IconButton';
 
-// Title bar of a screen, with a way back
 const ScreenHeader = ({ title, subtitle, back = true, fallback = '/', className = 'max-w-3xl', children }) => {
   const navigate = useNavigate();
   const { key } = useLocation();
 
-  // "default" means this was the first screen opened, so there is nothing to go back to
   const goBack = () => (key === 'default' ? navigate(fallback, { replace: true }) : navigate(-1));
 
   return (

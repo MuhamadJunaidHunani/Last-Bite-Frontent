@@ -5,7 +5,6 @@ import { Link } from 'react-router-dom';
 
 const MotionLink = motion.create(Link);
 
-// One line of a settings list
 const MenuRow = ({ icon: Icon, label, detail, to, onClick, danger = false, trailing }) => {
   const content = (
     <>
@@ -29,7 +28,6 @@ const MenuRow = ({ icon: Icon, label, detail, to, onClick, danger = false, trail
     );
   }
 
-  // A row holding its own control is not a button
   if (trailing) return <div className="flex w-full items-center gap-3 p-3">{content}</div>;
 
   return (

@@ -1,4 +1,3 @@
-// Quick checks for the user; the backend validates everything again
 const emailPattern = /^\S+@\S+\.\S+$/;
 const phonePattern = /^\+?[0-9\s\-()]{7,20}$/;
 

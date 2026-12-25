@@ -25,7 +25,6 @@ const SellerOrders = () => {
 
   const count = (tab) => (orders ?? []).filter((order) => tabOf(order) === tab).length;
   const opened = orders?.find((order) => order._id === openId);
-  // Show the tab of the order that was tapped in a notification, until another tab is chosen
   const automatic = opened ? tabOf(opened) : count('new') ? 'new' : 'progress';
   const tab = choice.open === openId && choice.tab ? choice.tab : automatic;
   const shown = (orders ?? []).filter((order) => tabOf(order) === tab);

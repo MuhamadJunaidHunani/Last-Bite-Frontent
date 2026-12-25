@@ -10,7 +10,6 @@ const shapes = {
   circle: 'h-24 w-24 shrink-0 rounded-full',
 };
 
-// Pick or drop a picture. value is a new picture or the id of a saved one.
 const PhotoInput = ({ value, onChange, shape = 'wide', label = 'Add a photo', hint, maxSize = 960 }) => {
   const [dragging, setDragging] = useState(false);
   const source = pictureSource(value);

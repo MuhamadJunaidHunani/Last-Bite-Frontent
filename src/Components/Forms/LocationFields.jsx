@@ -2,7 +2,6 @@ import { Building2, MapPin } from 'lucide-react';
 import MapPicker from '../Map/MapPicker';
 import Field from './Field';
 
-// A pin on the map plus the typed address and city
 const LocationFields = ({ value, onChange, errors = {}, addressLabel = 'Area or street (optional)', mapClass = 'h-52' }) => {
   const setPoint = ({ lat, lng }) => {
     onChange('lat', lat);

@@ -11,7 +11,6 @@ import Stars from './Stars';
 
 const MotionLink = motion.create(Link);
 
-// An order as the buyer sees it in the list
 const OrderCard = ({ order }) => {
   const open = OPEN_STATUSES.includes(order.status);
   const summary = order.items.map((item) => `${item.quantity} × ${item.title}`).join(', ');

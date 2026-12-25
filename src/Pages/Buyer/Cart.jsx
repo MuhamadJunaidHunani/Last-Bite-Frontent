@@ -60,7 +60,6 @@ const Cart = () => {
   const now = useNow(30000);
   const shopId = shop?._id;
 
-  // Brings the bag up to date: prices, stock and anything that has gone
   useEffect(() => {
     if (!shopId) return;
     let active = true;
@@ -69,7 +68,6 @@ const Cart = () => {
       .then(({ data }) => {
         if (!active) return;
         setDetails(data);
-        // A closed shop may open again, so its food stays in the bag
         if (data.paused) return;
         const gone = store.getState().cart.items.filter((item) => !data.listings.some((entry) => entry._id === item.listing._id));
         if (gone.length) toast.info(`${gone[0].listing.title} is no longer available`);
@@ -122,7 +120,6 @@ const Cart = () => {
         note,
         ...(delivering && { address: toLocation(address) }),
       });
-      // Remember the number for next time
       if (!user.phone) updateProfile({ phone }).then((saved) => dispatch(setUser(saved.data))).catch(() => {});
       setDone(true);
       dispatch(clearCart());

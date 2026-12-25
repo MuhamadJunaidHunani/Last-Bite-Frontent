@@ -3,7 +3,6 @@ import { motion } from 'framer-motion';
 import { Eye, EyeOff } from 'lucide-react';
 import { useId, useState } from 'react';
 
-// Label above, large touch friendly box below
 const Field = ({ label, hint, error, prefix, suffix, multiline = false, type = 'text', className = '', ...props }) => {
   const id = useId();
   const [visible, setVisible] = useState(false);

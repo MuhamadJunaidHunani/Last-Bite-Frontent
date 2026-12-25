@@ -20,7 +20,6 @@ const cooked = [
 
 const storageIdeas = ['Keep refrigerated', 'Eat today', 'Reheat well before eating', 'Keep dry and cool'];
 
-// Step 3: when it can be collected, and safety
 const StepPickup = ({ form, set, errors, business, now }) => {
   const info = category(form.category);
   const expiry = info.timing === 'expiry';

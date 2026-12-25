@@ -10,7 +10,6 @@ import Urgency from './Urgency';
 
 const MotionLink = motion.create(Link);
 
-// The tall version of the post card, for rows that scroll sideways
 const FoodCard = ({ listing, className = '' }) => {
   const { _id, photo, category, title, seller, distanceKm, remaining, unit } = listing;
 

@@ -6,7 +6,6 @@ import { stepVariants } from '../../Utils/Motion';
 import Button from '../Controls/Button';
 import IconButton from '../Controls/IconButton';
 
-// A form split into small screens, with progress and a button fixed at the bottom
 const Wizard = ({ step, total, direction, title, subtitle, onBack, onSubmit, nextLabel = 'Continue', busy = false, footer, children }) => {
   useEffect(() => {
     window.scrollTo({ top: 0 });

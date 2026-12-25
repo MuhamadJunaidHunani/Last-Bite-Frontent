@@ -9,7 +9,6 @@ import { relativeTime } from '../Helpers/Format';
 import useNow from '../Helpers/UseNow';
 import { itemVariants, listVariants } from '../Utils/Motion';
 
-// Order numbers such as LB-4F2A9 are not split over two lines
 const keepTogether = (text) =>
   text.split(/(LB-[A-Z0-9]+)/).map((part, index) =>
     index % 2 ? (
@@ -21,12 +20,10 @@ const keepTogether = (text) =>
     )
   );
 
-// Used by buyers and sellers
 const Notifications = () => {
   const { items, unread, markRead } = useOutletContext();
   const now = useNow(60000);
 
-  // Marked as read after a moment, so new ones can be noticed first
   useEffect(() => {
     if (!unread) return;
     const timer = setTimeout(markRead, 2500);

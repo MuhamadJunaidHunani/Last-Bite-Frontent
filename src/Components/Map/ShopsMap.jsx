@@ -5,7 +5,6 @@ import { businessType } from '../../Enums/BusinessTypes';
 import { bubbleIcon, meIcon } from './icons';
 import { DEFAULT_CENTER, TILES } from './mapSettings';
 
-// Shows every shop the first time they arrive, then leaves the map where the user put it
 const FitOnce = ({ points }) => {
   const map = useMap();
   const done = useRef(false);
@@ -34,7 +33,6 @@ const ClickAway = ({ onClick }) => {
   return null;
 };
 
-// shops: [{ shop, place, label }]
 const ShopsMap = ({ shops, selected, onSelect, me, focus }) => {
   const points = [...shops.map(({ place }) => [place.lat, place.lng]), ...(me ? [[me.lat, me.lng]] : [])];
 

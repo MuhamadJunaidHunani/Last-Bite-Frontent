@@ -3,7 +3,6 @@ import { HeartHandshake, Tag } from 'lucide-react';
 import { reasonOf } from '../../Enums/Reasons';
 import { priceTag } from '../../Helpers/Format';
 
-// The first thing on every post: why this food is cheap or free
 export const ReasonLine = ({ listing, className = '' }) => {
   const info = reasonOf(listing.reason);
   const Icon = info?.Icon ?? Tag;
@@ -16,7 +15,6 @@ export const ReasonLine = ({ listing, className = '' }) => {
   );
 };
 
-// The same answer in full, on the food's own page
 export const ReasonBlock = ({ listing, className = '' }) => {
   const info = reasonOf(listing.reason);
   const free = listing.price === 0;

@@ -3,7 +3,6 @@ import { Clock } from 'lucide-react';
 import { isUrgent, urgencyLabel } from '../../Helpers/Format';
 import useNow from '../../Helpers/UseNow';
 
-// How long is left to rescue this. Turns amber in the last two hours.
 const Urgency = ({ listing, className = '' }) => {
   const now = useNow(15000);
   const started = !listing.availableFrom || new Date(listing.availableFrom) <= now + 60000;

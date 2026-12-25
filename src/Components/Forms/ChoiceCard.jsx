@@ -4,7 +4,6 @@ import { Check } from 'lucide-react';
 import { hoverGrow, spring } from '../../Utils/Motion';
 import Icon8 from '../Cards/Icon8';
 
-// A big tappable card with a picture and a few words
 const ChoiceCard = ({ selected, onClick, icon8, title, description, multiple = false, className = '' }) => {
   return (
     <motion.button

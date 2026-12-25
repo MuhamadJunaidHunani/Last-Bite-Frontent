@@ -95,7 +95,6 @@ const TabBar = ({ count }) => (
   </nav>
 );
 
-// "Your rescue bag" strip, the fastest way to checkout
 const BagBar = ({ count, total, lifted }) => (
   <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} transition={spring} className={clsx('pointer-events-none fixed inset-x-0 z-20 px-4 lg:bottom-6', lifted ? 'bottom-24' : 'bottom-4')}>
     <Link to="/cart" className="buttonSolid pointer-events-auto mx-auto flex h-14 max-w-md items-center gap-3 rounded-2xl px-4 text-sm font-extrabold text-primary">
@@ -114,7 +113,6 @@ const BuyerLayout = () => {
   const count = useSelector(selectCartCount);
   const total = useSelector(selectCartTotal);
 
-  // Screens with their own button at the bottom hide the tab bar
   const focused = pathname === '/cart' || pathname.startsWith('/food/') || pathname.startsWith('/shop/');
   const bagVisible = count > 0 && (['/', '/browse', '/saved'].includes(pathname) || pathname.startsWith('/shop/'));
 

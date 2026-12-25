@@ -10,7 +10,6 @@ import TimeBadge from './TimeBadge';
 
 const labels = { soldout: ['Sold out', 'good'], ended: ['Ended', 'plain'], closed: ['Taken down', 'plain'] };
 
-// A shop's own post, with how much has gone and what can be done with it
 const ListingCard = ({ listing, now, onEnd }) => {
   const state = listingState(listing, now);
   const taken = listing.quantity - listing.remaining;

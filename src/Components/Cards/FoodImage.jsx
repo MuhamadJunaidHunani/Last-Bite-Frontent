@@ -3,7 +3,6 @@ import { category } from '../../Enums/Categories';
 import { pictureSource } from '../../Helpers/Images';
 import Icon8 from './Icon8';
 
-// The food's photo, or its category picture on a soft tint when there is none
 const FoodImage = ({ photo, type, alt = '', className = '', iconSize = 56 }) => {
   const { icon8, tint } = category(type);
 
