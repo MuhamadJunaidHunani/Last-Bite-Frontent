@@ -1,0 +1,199 @@
+@import 'tailwindcss';
+@import './Font.css';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+  Last Bite colors
+  Pale Sage Ivory   #E5E8CE  cards and soft backgrounds
+  Muted Forest Sage #789575  brand marks and small details only
+*/
+:root {
+  color-scheme: light;
+
+  --primary: #ffffff;
+  --secondary: #1b1d17;
+  --background: #f6f7f0;
+  --card: #e5e8ce;
+  --lText: #62665a;
+  --border: #dfe2cc;
+  --field: #ffffff;
+  --brand: #789575;
+  /* A darker sage, so small text such as links stays readable */
+  --accent: #46643f;
+  --highlight: #f5a524;
+
+  --buttonTop: #2c2f26;
+  --buttonBottom: #151610;
+  --shadow: rgb(62 72 42 / 0.1);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --primary: #1b1e16;
+  --secondary: #eff1e1;
+  --background: #10120d;
+  --card: #272c20;
+  --lText: #a6ab98;
+  --border: #333a2a;
+  --field: #252a1f;
+  --brand: #8daa89;
+  --accent: #a9c5a5;
+  --highlight: #f5a524;
+
+  --buttonTop: #f6f7ec;
+  --buttonBottom: #e5e8ce;
+  --shadow: rgb(0 0 0 / 0.4);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-lText: var(--lText);
+  --color-border: var(--border);
+  --color-field: var(--field);
+  --color-brand: var(--brand);
+  --color-accent: var(--accent);
+  --color-highlight: var(--highlight);
+}
+
+@layer base {
+  body {
+    background: var(--background);
+    color: var(--secondary);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Stops the browser's autofill colors from breaking the dark theme */
+  input:-webkit-autofill {
+    -webkit-text-fill-color: var(--secondary);
+    transition: background-color 9999s;
+  }
+
+  input[type='number']::-webkit-outer-spin-button,
+  input[type='number']::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+  }
+
+  input[type='number'] {
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+}
+
+@layer components {
+  .buttonSolid {
+    background: linear-gradient(180deg, var(--buttonTop), var(--buttonBottom));
+    box-shadow: 0 6px 16px var(--shadow);
+  }
+
+  .softShadow {
+    box-shadow: 0 8px 26px var(--shadow);
+  }
+
+  .barShadow {
+    box-shadow: 0 -6px 24px var(--shadow);
+  }
+
+  /* Picture stand-in: the food's emoji on a soft tint */
+  .foodTile {
+    background: linear-gradient(140deg, var(--tint), var(--card));
+  }
+
+  .dark .foodTile {
+    background: linear-gradient(140deg, color-mix(in srgb, var(--tint) 22%, var(--card)), var(--card));
+  }
+
+  .noScrollbar {
+    scrollbar-width: none;
+  }
+
+  .noScrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  .skeleton {
+    background: linear-gradient(90deg, var(--card) 25%, var(--border) 50%, var(--card) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s linear infinite;
+  }
+}
+
+@keyframes shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Short messages: a rounded dark pill at the top. Two class names, so these beat the library's own rules */
+.Toastify__toast.appToast {
+  min-height: 3rem;
+  border-radius: 1rem;
+  background: var(--secondary);
+  color: var(--primary);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+}
+
+@media only screen and (max-width: 480px) {
+  .Toastify__toast-container.appToasts {
+    top: calc(env(safe-area-inset-top) + 0.75rem);
+    left: 1rem;
+    width: calc(100vw - 2rem);
+  }
+
+  .appToasts .Toastify__toast.appToast {
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* The map follows the theme */
+.dark .leaflet-tile {
+  filter: invert(1) hue-rotate(180deg) brightness(0.95) contrast(0.88);
+}
+
+.leaflet-container {
+  background: var(--card);
+  font-family: inherit;
+}
+
+.mapPin {
+  font-size: 34px;
+  line-height: 36px;
+  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.35));
+}
+
+.mapBubble {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transform: translate(-50%, -100%);
+  white-space: nowrap;
+  border-radius: 999px;
+  border: 2px solid var(--primary);
+  background: var(--secondary);
+  color: var(--primary);
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
+}
+
+.mapBubble.selected {
+  background: var(--highlight);
+  color: #1b1d17;
+}
+
+.mapMe {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 3px solid #fff;
+  background: #2f7cf6;
+  box-shadow: 0 0 0 6px rgb(47 124 246 / 0.25);
+}
