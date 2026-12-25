@@ -97,7 +97,7 @@
     border-top: 1px solid var(--border);
   }
 
-  /* Picture stand-in: the food's emoji on a soft tint */
+  /* Picture stand-in: the food's icon on a soft tint */
   .foodTile {
     background: linear-gradient(140deg, var(--tint), var(--card));
   }
@@ -161,8 +161,8 @@
 }
 
 .mapPin {
-  font-size: 34px;
-  line-height: 36px;
+  width: 36px;
+  height: 36px;
 }
 
 .mapBubble {

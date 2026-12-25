@@ -38,7 +38,7 @@ const Notifications = () => {
       <ScreenHeader title="Notifications" />
       <div className="mx-auto max-w-2xl px-4 sm:px-6">
         {!items && <RowSkeletons count={3} />}
-        {items?.length === 0 && <EmptyState emoji="🔔" title="Nothing new" text="Order updates will appear here." />}
+        {items?.length === 0 && <EmptyState icon8="bell" title="Nothing new" text="Order updates will appear here." />}
 
         <motion.ul variants={listVariants} initial="hidden" animate="visible" className="space-y-2">
           {items?.map((item) => (

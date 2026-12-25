@@ -7,6 +7,7 @@ import Segmented from '../Controls/Segmented';
 import Switch from '../Controls/Switch';
 import Chips from '../Forms/Chips';
 import Field from '../Forms/Field';
+import Icon8 from '../Cards/Icon8';
 
 const cooked = [
   { value: '0', label: 'Just now' },
@@ -14,7 +15,7 @@ const cooked = [
   { value: '3', label: '3 hours ago' },
   { value: '6', label: '6 hours ago' },
   { value: '12', label: '12 hours ago' },
-  { value: 'custom', label: 'Pick a time', emoji: '🗓️' },
+  { value: 'custom', label: 'Pick a time', icon8: 'calendar' },
 ];
 
 const storageIdeas = ['Keep refrigerated', 'Eat today', 'Reheat well before eating', 'Keep dry and cool'];
@@ -49,7 +50,7 @@ const StepPickup = ({ form, set, errors, business, now }) => {
 
       {until && !errors.until && !errors.bestBefore && (
         <p className="rounded-2xl bg-card p-3 text-sm">
-          ⏱️ Buyers can order until <strong>{formatDateTime(until)}</strong>. It disappears after that.
+          <Icon8 name="timer" size={18} /> Buyers can order until <strong>{formatDateTime(until)}</strong>. It disappears after that.
         </p>
       )}
 
@@ -83,7 +84,7 @@ const StepPickup = ({ form, set, errors, business, now }) => {
           <Switch checked={form.delivery} onChange={(value) => set('delivery', value)} label="Offer delivery for this" description={`Rs ${business.delivery.fee} · up to ${business.delivery.radiusKm} km`} />
         ) : (
           <p className="text-sm">
-            🚶 Pickup only.{' '}
+            <Icon8 name="walking" size={18} /> Pickup only.{' '}
             <Link to="/seller/shop" className="font-bold text-accent">
               Turn on delivery in shop settings
             </Link>

@@ -37,7 +37,7 @@ const Listings = () => {
           {!listings && <RowSkeletons count={3} />}
           {listings && shown.length === 0 && (
             <EmptyState
-              emoji={tab === 'live' ? '🍽️' : '📦'}
+              icon8={tab === 'live' ? 'restaurant' : 'box'}
               title={tab === 'live' ? 'Nothing is live' : 'No past posts yet'}
               text={tab === 'live' ? 'Post what is left over and nearby buyers will see it.' : 'Ended and sold out posts appear here, ready to post again.'}
               action={tab === 'live' && <Button size="medium" label="Share food" action={() => navigate('/seller/new')} />}

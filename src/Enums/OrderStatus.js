@@ -1,14 +1,14 @@
 export const OPEN_STATUSES = ['placed', 'accepted', 'ready', 'on_the_way'];
 
 export const STATUS = {
-  placed: { buyer: 'Waiting for the shop', seller: 'Needs confirming', tone: 'warn', emoji: '🧾' },
-  accepted: { buyer: 'Confirmed', seller: 'To hand over', tone: 'info', emoji: '👨‍🍳' },
-  ready: { buyer: 'Ready for pickup', seller: 'Ready', tone: 'good', emoji: '🛍️' },
-  on_the_way: { buyer: 'On the way', seller: 'Out for delivery', tone: 'info', emoji: '🛵' },
-  completed: { buyer: 'Completed', seller: 'Completed', tone: 'good', emoji: '🎉' },
-  rejected: { buyer: 'Declined by the shop', seller: 'Declined', tone: 'bad', emoji: '🙏' },
-  cancelled: { buyer: 'Cancelled', seller: 'Cancelled', tone: 'bad', emoji: '✖️' },
-  expired: { buyer: 'Expired', seller: 'Expired', tone: 'bad', emoji: '⌛' },
+  placed: { buyer: 'Waiting for the shop', seller: 'Needs confirming', tone: 'warn', icon8: 'receipt' },
+  accepted: { buyer: 'Confirmed', seller: 'To hand over', tone: 'info', icon8: 'chef' },
+  ready: { buyer: 'Ready for pickup', seller: 'Ready', tone: 'good', icon8: 'bag' },
+  on_the_way: { buyer: 'On the way', seller: 'Out for delivery', tone: 'info', icon8: 'scooter' },
+  completed: { buyer: 'Completed', seller: 'Completed', tone: 'good', icon8: 'done' },
+  rejected: { buyer: 'Declined by the shop', seller: 'Declined', tone: 'bad', icon8: 'declined' },
+  cancelled: { buyer: 'Cancelled', seller: 'Cancelled', tone: 'bad', icon8: 'declined' },
+  expired: { buyer: 'Expired', seller: 'Expired', tone: 'bad', icon8: 'expired' },
 };
 
 // The path an order follows, shown as a timeline

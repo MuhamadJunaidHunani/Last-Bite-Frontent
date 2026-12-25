@@ -2,10 +2,10 @@ import BASE_URL from '../Enums/Config';
 
 export const imageUrl = (id) => `${BASE_URL}/images/${id}`;
 
-// A new picture is a data URL; a saved one is its id
+// A new picture is a data URL; a saved one is an imgbb link, or the id of one our own server keeps
 export const pictureSource = (value) => {
   if (!value) return null;
-  return value.startsWith('data:') ? value : imageUrl(value);
+  return value.startsWith('data:') || value.startsWith('https://') ? value : imageUrl(value);
 };
 
 // Shrinks a photo in the browser so it is quick to upload and light to store

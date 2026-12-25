@@ -25,13 +25,14 @@ import useLiveData from '../../Helpers/UseLiveData';
 import useNow from '../../Helpers/UseNow';
 import { setUser } from '../../Redux/Slices/UserSlice';
 import { lift } from '../../Utils/Motion';
+import Icon8 from '../../Components/Cards/Icon8';
 
 const MotionLink = motion.create(Link);
 
 const quickActions = [
-  { to: '/seller/new?type=surprise', emoji: '🎁', title: 'Surprise bag', text: 'Closing soon? 30 seconds', className: 'buttonSolid text-primary' },
-  { to: '/seller/new?type=donate', emoji: '🤲', title: 'Donate', text: 'Share leftovers free', className: 'bg-card' },
-  { to: '/seller/new', emoji: '➕', title: 'Sell food', text: 'Any item, any amount', className: 'bg-primary card' },
+  { to: '/seller/new?type=surprise', icon8: 'gift', title: 'Surprise bag', text: 'Closing soon? 30 seconds', className: 'buttonSolid text-primary' },
+  { to: '/seller/new?type=donate', icon8: 'donate', title: 'Donate', text: 'Share leftovers free', className: 'bg-card' },
+  { to: '/seller/new', icon8: 'plus', title: 'Sell food', text: 'Any item, any amount', className: 'bg-primary card' },
 ];
 
 const Dashboard = () => {
@@ -65,19 +66,19 @@ const Dashboard = () => {
   };
 
   const tiles = [
-    { label: 'Live posts', value: live.length, emoji: '📢', to: '/seller/listings' },
-    { label: 'Open orders', value: waiting.length, emoji: '🧾', to: '/seller/orders' },
-    { label: 'Items rescued', value: stats?.meals ?? '–', emoji: '🥡' },
-    { label: 'Earned', value: stats ? formatPrice(stats.earned) : '–', emoji: '💰' },
-    { label: 'Donated', value: stats?.donated ?? '–', emoji: '🤲' },
-    { label: 'Rating', value: rating ? `${rating.toFixed(1)} ★` : 'New', emoji: '⭐' },
+    { label: 'Live posts', value: live.length, icon8: 'megaphone', to: '/seller/listings' },
+    { label: 'Open orders', value: waiting.length, icon8: 'receipt', to: '/seller/orders' },
+    { label: 'Items rescued', value: stats?.meals ?? '–', icon8: 'takeaway' },
+    { label: 'Earned', value: stats ? formatPrice(stats.earned) : '–', icon8: 'wallet' },
+    { label: 'Donated', value: stats?.donated ?? '–', icon8: 'donate' },
+    { label: 'Rating', value: rating ? rating.toFixed(1) : 'New', icon8: 'star' },
   ];
 
   return (
     <div className="mx-auto max-w-4xl px-4 pb-4 sm:px-6">
       <header className="flex items-center gap-3 pt-4 lg:pt-6">
         <Link to="/seller/shop">
-          <Avatar photo={business.logo} name={business.name} emoji={type.emoji} className="h-13 w-13 text-2xl" />
+          <Avatar photo={business.logo} name={business.name} icon8={type.icon8} className="h-13 w-13 text-2xl" />
         </Link>
         <div className="min-w-0 flex-1">
           <h1 className="truncate text-xl font-extrabold">{business.name}</h1>
@@ -94,15 +95,17 @@ const Dashboard = () => {
       </header>
 
       <motion.section layout className={clsx('mt-4 rounded-3xl border-2 p-4', business.paused ? 'border-red-400/60 bg-red-500/5' : 'border-accent/40 bg-primary')}>
-        <Switch checked={!business.paused} onChange={setTaking} disabled={switching} label={business.paused ? '⏸ Paused: buyers cannot order' : '🟢 Open: taking orders'} description={business.paused ? 'Switch on when you are ready.' : 'Switch off when you are busy or closed.'} />
+        <Switch checked={!business.paused} onChange={setTaking} disabled={switching} label={
+            <>
+              <Icon8 name={business.paused ? 'pause' : 'done'} size={18} /> {business.paused ? 'Paused: buyers cannot order' : 'Open: taking orders'}
+            </>
+          } description={business.paused ? 'Switch on when you are ready.' : 'Switch off when you are busy or closed.'} />
       </motion.section>
 
       <section aria-label="Share something" className="mt-4 grid grid-cols-3 gap-2">
         {quickActions.map((action) => (
           <MotionLink key={action.to} {...lift} to={action.to} className={clsx('rounded-3xl p-3 sm:p-4', action.className)}>
-            <span aria-hidden="true" className="text-3xl">
-              {action.emoji}
-            </span>
+            <Icon8 name={action.icon8} size={34} />
             <span className="mt-2 block text-sm leading-tight font-extrabold">{action.title}</span>
             <span className="block text-[11px] leading-tight opacity-75">{action.text}</span>
           </MotionLink>
@@ -113,7 +116,7 @@ const Dashboard = () => {
         {tiles.map((tile) => {
           const content = (
             <>
-              <span aria-hidden="true">{tile.emoji}</span>
+              <Icon8 name={tile.icon8} size={22} />
               <span className="mt-1 block truncate text-lg leading-tight font-extrabold">{tile.value}</span>
               <span className="block text-[11px] text-lText">{tile.label}</span>
             </>
@@ -151,7 +154,7 @@ const Dashboard = () => {
         {!listings && <RowSkeletons count={2} />}
         {listings && live.length === 0 && (
           <div className="rounded-3xl border-2 border-dashed border-border p-6 text-center">
-            <p className="text-3xl">🕰️</p>
+            <Icon8 name="clock" size={36} />
             <p className="mt-2 font-extrabold">Nothing on offer right now</p>
             <p className="text-sm text-lText">{listings.length ? 'Post again from My food with two taps.' : 'Your first post takes about a minute.'}</p>
             <Link to={listings.length ? '/seller/listings' : '/seller/new'} className="buttonSolid mt-3 inline-flex h-11 items-center rounded-2xl px-6 text-sm font-extrabold text-primary">

@@ -7,6 +7,7 @@ import PhotoInput from '../Forms/PhotoInput';
 import { businessType } from '../../Enums/BusinessTypes';
 import { reasonsFor } from '../../Enums/Reasons';
 import { CATEGORIES, category } from '../../Enums/Categories';
+import Icon8 from '../Cards/Icon8';
 
 const describe = {
   surprise: 'What kind of things might be inside?',
@@ -31,11 +32,13 @@ const StepFood = ({ form, set, errors, business, onCategory, previous, onReuse }
     <>
       {previous?.length > 0 && (
         <section>
-          <p className="mb-2 text-sm font-bold">⚡ Post again</p>
+          <p className="mb-2 flex items-center gap-1.5 text-sm font-bold">
+            <Icon8 name="lightning" size={18} /> Post again
+          </p>
           <div className="noScrollbar -mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
             {previous.map((listing) => (
               <button key={listing._id} type="button" onClick={() => onReuse(listing)} className="card flex w-44 shrink-0 items-center gap-2 rounded-2xl bg-primary p-2 text-left cursor-pointer">
-                <FoodImage photo={listing.photo} type={listing.category} alt="" className="h-11 w-11 shrink-0 rounded-xl" emojiClass="text-xl" />
+                <FoodImage photo={listing.photo} type={listing.category} alt="" className="h-11 w-11 shrink-0 rounded-xl" iconSize={24} />
                 <span className="line-clamp-2 text-xs font-bold">{listing.title}</span>
               </button>
             ))}
@@ -78,7 +81,7 @@ const StepFood = ({ form, set, errors, business, onCategory, previous, onReuse }
         <p className="mb-2 text-sm font-bold">Kind of food</p>
         <div role="radiogroup" aria-label="Kind of food" className="grid grid-cols-3 gap-2 sm:grid-cols-4">
           {shown.map((item) => (
-            <ChoiceCard key={item.value} emoji={item.emoji} title={item.label} selected={form.category === item.value} onClick={() => onCategory(item.value)} className="items-center text-center" />
+            <ChoiceCard key={item.value} icon8={item.icon8} title={item.label} selected={form.category === item.value} onClick={() => onCategory(item.value)} className="items-center text-center" />
           ))}
         </div>
         <button type="button" onClick={() => setShowAll((current) => !current)} className="mt-2 text-sm font-bold text-accent cursor-pointer">
@@ -91,7 +94,9 @@ const StepFood = ({ form, set, errors, business, onCategory, previous, onReuse }
         )}
       </section>
 
-      {form.category === 'surprise' && <p className="rounded-2xl bg-card p-3 text-xs">🎁 Buyers pay a low price for a mystery mix of what is left today. You decide what goes in when they come.</p>}
+      {form.category === 'surprise' && <p className="flex gap-2 rounded-2xl bg-card p-3 text-xs">
+          <Icon8 name="gift" size={22} /> Buyers pay a low price for a mystery mix of what is left today. You decide what goes in when they come.
+        </p>}
 
       <PhotoInput label="Add a photo" hint="Take it with your phone, as it is now. No internet pictures." value={form.photo} onChange={(value) => set('photo', value)} maxSize={900} />
 

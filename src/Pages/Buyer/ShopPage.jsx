@@ -20,6 +20,7 @@ import { pictureSource } from '../../Helpers/Images';
 import { directionsUrl } from '../../Helpers/Location';
 import useLiveData from '../../Helpers/UseLiveData';
 import useNow from '../../Helpers/UseNow';
+import Icon8 from '../../Components/Cards/Icon8';
 
 const ShopPage = () => {
   const { id } = useParams();
@@ -34,7 +35,7 @@ const ShopPage = () => {
   const back = () => (key === 'default' ? navigate('/', { replace: true }) : navigate(-1));
 
   if (status === 404) {
-    return <EmptyState emoji="🏚️" title="Shop not found" action={<Button size="medium" label="Go home" action={() => navigate('/')} />} />;
+    return <EmptyState icon8="shop" title="Shop not found" action={<Button size="medium" label="Go home" action={() => navigate('/')} />} />;
   }
 
   if (!shop) {
@@ -78,7 +79,7 @@ const ShopPage = () => {
   return (
     <div className="mx-auto max-w-4xl pb-6 lg:pt-4">
       <div className="relative">
-        {shop.cover ? <img src={pictureSource(shop.cover)} alt="" className="h-44 w-full object-cover sm:h-60 lg:rounded-3xl" /> : <div className="flex h-44 w-full items-center justify-center bg-card text-7xl sm:h-60 lg:rounded-3xl">{type.emoji}</div>}
+        {shop.cover ? <img src={pictureSource(shop.cover)} alt="" className="h-44 w-full object-cover sm:h-60 lg:rounded-3xl" /> : <div className="flex h-44 w-full items-center justify-center bg-card sm:h-60 lg:rounded-3xl"><Icon8 name={type.icon8} size={72} /></div>}
         <div className="absolute inset-x-4 top-3 flex justify-between">
           <IconButton label="Back" onClick={back} className="!rounded-full">
             <ArrowLeft size={20} />
@@ -99,7 +100,7 @@ const ShopPage = () => {
       <div className="px-4 sm:px-6">
         <div className="card relative -mt-10 rounded-3xl bg-primary p-4">
           <div className="flex items-start gap-3">
-            <Avatar photo={shop.logo} name={shop.name} emoji={type.emoji} className="h-16 w-16 text-3xl" />
+            <Avatar photo={shop.logo} name={shop.name} icon8={type.icon8} className="h-16 w-16 text-3xl" />
             <div className="min-w-0 flex-1">
               <h1 className="text-xl leading-tight font-extrabold">{shop.name}</h1>
               <p className="text-xs text-lText">
@@ -118,11 +119,11 @@ const ShopPage = () => {
           <div className="mt-3 flex flex-wrap gap-2 text-xs font-bold">
             {shop.hours?.open && (
               <span className="rounded-full bg-card px-3 py-1.5">
-                🕒 {formatHour(shop.hours.open)} to {formatHour(shop.hours.close)}
+                <Icon8 name="clock" size={15} /> {formatHour(shop.hours.open)} to {formatHour(shop.hours.close)}
               </span>
             )}
-            <span className="rounded-full bg-card px-3 py-1.5">{shop.delivery?.enabled ? `🛵 Delivers ${shop.delivery.fee ? formatPrice(shop.delivery.fee) : 'free'} · ${shop.delivery.radiusKm} km` : '🚶 Pickup only'}</span>
-            {shop.paused && <span className="rounded-full bg-red-500/10 px-3 py-1.5 text-red-600">⏸ Not taking orders</span>}
+            <span className="rounded-full bg-card px-3 py-1.5"><Icon8 name={shop.delivery?.enabled ? 'scooter' : 'walking'} size={16} /> {shop.delivery?.enabled ? `Delivers ${shop.delivery.fee ? formatPrice(shop.delivery.fee) : 'free'} · ${shop.delivery.radiusKm} km` : 'Pickup only'}</span>
+            {shop.paused && <span className="rounded-full bg-red-500/10 px-3 py-1.5 text-red-600"><Icon8 name="pause" size={14} /> Not taking orders</span>}
           </div>
         </div>
 
@@ -130,7 +131,7 @@ const ShopPage = () => {
           Available now <span className="text-sm font-bold text-lText">({shop.listings.length})</span>
         </h2>
         {shop.listings.length === 0 ? (
-          <EmptyState emoji="🕰️" title="Nothing right now" text={isSaved ? 'Check back later, especially near closing time.' : 'Save this shop to find it quickly next time.'} />
+          <EmptyState icon8="clock" title="Nothing right now" text={isSaved ? 'Check back later, especially near closing time.' : 'Save this shop to find it quickly next time.'} />
         ) : (
           <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
             {shop.listings.map((item) => (
@@ -141,7 +142,7 @@ const ShopPage = () => {
 
         {shop.place && (
           <section className="mt-6 rounded-3xl bg-primary p-4">
-            <h2 className="text-sm font-extrabold">📍 Find us</h2>
+            <h2 className="text-sm font-extrabold"><Icon8 name="pin" size={18} /> Find us</h2>
             <p className="mt-1 text-sm text-lText">{shop.place.approximate ? `In ${shop.place.city}. The exact address appears after you order.` : [shop.place.address, shop.place.city].filter(Boolean).join(', ')}</p>
             <MiniMap place={shop.place} className="mt-3 h-40" />
             {!shop.place.approximate && (

@@ -23,6 +23,8 @@ import { directionsUrl } from '../../Helpers/Location';
 import useLiveData from '../../Helpers/UseLiveData';
 import useNow from '../../Helpers/UseNow';
 import { spring } from '../../Utils/Motion';
+import Icon8 from '../../Components/Cards/Icon8';
+import Stars from '../../Components/Cards/Stars';
 
 const reasons = ['Changed my mind', 'I cannot get there in time', 'Ordered by mistake'];
 
@@ -79,7 +81,7 @@ const OrderDetail = () => {
   const [busy, setBusy] = useState(false);
 
   if (status === 404) {
-    return <EmptyState emoji="🧾" title="Order not found" action={<Button size="medium" label="My orders" action={() => navigate('/orders')} />} />;
+    return <EmptyState icon8="receipt" title="Order not found" action={<Button size="medium" label="My orders" action={() => navigate('/orders')} />} />;
   }
 
   if (!order) {
@@ -119,14 +121,14 @@ const OrderDetail = () => {
       <div className="mx-auto max-w-2xl space-y-3 px-4 sm:px-6">
         {searchParams.has('new') && open && (
           <motion.p initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={spring} className="rounded-3xl bg-emerald-600 p-4 text-center font-extrabold text-white">
-            🎉 Order placed! You are saving food from going to waste.
+            Order placed! You are saving food from going to waste.
           </motion.p>
         )}
 
         <section className="card rounded-3xl bg-primary p-5">
           <div className="text-center">
             <motion.span key={order.status} initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={spring} aria-hidden="true" className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-card text-4xl">
-              {info.emoji}
+              <Icon8 name={info.icon8} size={44} />
             </motion.span>
             <h2 className="mt-3 text-xl font-extrabold">{order.status === 'completed' && delivery ? 'Delivered' : info.buyer}</h2>
             <p className="mx-auto mt-1 max-w-xs text-sm text-lText">{messageFor(order)}</p>
@@ -167,13 +169,13 @@ const OrderDetail = () => {
 
         {order.rating && (
           <p className="rounded-3xl bg-primary p-4 text-center text-sm font-bold">
-            You rated this <span className="text-highlight">{'★'.repeat(order.rating.stars)}</span>
+            You rated this <Stars count={order.rating.stars} />
           </p>
         )}
 
         <section className="card rounded-3xl bg-primary p-4">
           <div className="flex items-center gap-3">
-            <Avatar photo={shop.logo} name={shop.name} emoji={businessType(shop.category).emoji} className="h-12 w-12 text-2xl" />
+            <Avatar photo={shop.logo} name={shop.name} icon8={businessType(shop.category).icon8} className="h-12 w-12 text-2xl" />
             <Link to={`/shop/${shop._id}`} className="min-w-0 flex-1">
               <p className="truncate font-extrabold">{shop.name}</p>
               <p className="truncate text-xs text-lText">{[shop.place?.address, shop.place?.city].filter(Boolean).join(', ')}</p>
@@ -186,7 +188,7 @@ const OrderDetail = () => {
           </div>
           {!delivery && open && (
             <>
-              {shop.pickupNote && <p className="mt-3 rounded-2xl bg-card p-3 text-xs">📌 {shop.pickupNote}</p>}
+              {shop.pickupNote && <p className="mt-3 rounded-2xl bg-card p-3 text-xs"><Icon8 name="note" size={16} /> {shop.pickupNote}</p>}
               <MiniMap place={shop.place} className="mt-3 h-36" />
               <a href={directionsUrl(shop.place)} target="_blank" rel="noreferrer" className="buttonSolid mt-3 flex h-12 items-center justify-center gap-2 rounded-2xl text-sm font-extrabold text-primary">
                 <Navigation size={17} /> Get directions
@@ -217,7 +219,7 @@ const OrderDetail = () => {
             <span>{order.total === 0 ? 'Total' : 'Total (cash)'}</span>
             <span>{order.total === 0 ? 'Free' : formatPrice(order.total)}</span>
           </div>
-          {order.savings > 0 && <p className="mt-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">You saved {formatPrice(order.savings)} 🎉</p>}
+          {order.savings > 0 && <p className="mt-1 text-xs font-bold text-emerald-700 dark:text-emerald-300">You saved {formatPrice(order.savings)}</p>}
           {order.note && <p className="mt-2 text-xs text-lText">Your note: {order.note}</p>}
         </section>
 

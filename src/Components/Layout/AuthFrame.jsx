@@ -1,5 +1,6 @@
 import { CalendarClock, HandHeart, Leaf, Store } from 'lucide-react';
 import { Outlet } from 'react-router-dom';
+import IconCredit from '../Cards/IconCredit';
 import ThemeToggle from '../Controls/ThemeToggle';
 import Brand from './Brand';
 
@@ -38,6 +39,7 @@ const AuthFrame = () => (
       </div>
       <div className="mx-auto flex w-full max-w-lg flex-1 flex-col">
         <Outlet />
+        <IconCredit />
       </div>
     </main>
   </div>

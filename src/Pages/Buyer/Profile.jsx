@@ -18,6 +18,8 @@ import { formatPrice } from '../../Helpers/Format';
 import useLiveData from '../../Helpers/UseLiveData';
 import { CART_KEY } from '../../Redux/Slices/CartSlice';
 import { setLogout } from '../../Redux/Slices/UserSlice';
+import Icon8 from '../../Components/Cards/Icon8';
+import IconCredit from '../../Components/Cards/IconCredit';
 
 const Profile = () => {
   const user = useSelector((state) => state.user.user);
@@ -30,9 +32,9 @@ const Profile = () => {
   const tastes = [...(user.preferences?.diet ?? []).map((tag) => tagLabel(tag)?.label), ...(user.preferences?.categories ?? []).map((value) => category(value).label)].filter(Boolean).join(', ');
 
   const tiles = [
-    { label: 'Items rescued', value: stats?.meals ?? '–', emoji: '🥡' },
-    { label: 'Money saved', value: stats ? formatPrice(stats.saved) : '–', emoji: '💸' },
-    { label: 'Orders', value: stats?.orders ?? '–', emoji: '🧾' },
+    { label: 'Items rescued', value: stats?.meals ?? '–', icon8: 'takeaway' },
+    { label: 'Money saved', value: stats ? formatPrice(stats.saved) : '–', icon8: 'wallet' },
+    { label: 'Orders', value: stats?.orders ?? '–', icon8: 'receipt' },
   ];
 
   // Signs out with a full page load, so the sign-in guard cannot redirect on the way
@@ -58,9 +60,7 @@ const Profile = () => {
         <section aria-label="Your impact" className="grid grid-cols-3 gap-2">
           {tiles.map((tile, index) => (
             <motion.div key={tile.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.07 }} className="card rounded-3xl bg-primary p-3 text-center">
-              <span aria-hidden="true" className="text-2xl">
-                {tile.emoji}
-              </span>
+              <Icon8 name={tile.icon8} size={30} />
               <p className="mt-1 truncate text-lg font-extrabold">{tile.value}</p>
               <p className="text-[11px] text-lText">{tile.label}</p>
             </motion.div>
@@ -86,6 +86,8 @@ const Profile = () => {
           <MenuRow icon={LogOut} label="Log out" danger onClick={() => dispatch(setLogout())} />
         </section>
       </div>
+
+      <IconCredit />
 
       <DetailsSheet open={sheet === 'details'} onClose={close} />
       <LocationSheet open={sheet === 'location'} onClose={close} />

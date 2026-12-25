@@ -8,7 +8,7 @@ import FoodImage from './FoodImage';
 import Price from './Price';
 import TimeBadge from './TimeBadge';
 
-const labels = { soldout: ['Sold out 🎉', 'good'], ended: ['Ended', 'plain'], closed: ['Taken down', 'plain'] };
+const labels = { soldout: ['Sold out', 'good'], ended: ['Ended', 'plain'], closed: ['Taken down', 'plain'] };
 
 // A shop's own post, with how much has gone and what can be done with it
 const ListingCard = ({ listing, now, onEnd }) => {
@@ -19,7 +19,7 @@ const ListingCard = ({ listing, now, onEnd }) => {
   return (
     <motion.article layout className="card rounded-3xl bg-primary p-3">
       <div className="flex gap-3">
-        <FoodImage photo={listing.photo} type={listing.category} alt={listing.title} className="h-20 w-20 shrink-0 rounded-2xl" emojiClass="text-3xl" />
+        <FoodImage photo={listing.photo} type={listing.category} alt={listing.title} className="h-20 w-20 shrink-0 rounded-2xl" iconSize={36} />
         <div className="min-w-0 flex-1">
           <h3 className="truncate text-sm font-extrabold">{listing.title}</h3>
           <Price listing={listing} />

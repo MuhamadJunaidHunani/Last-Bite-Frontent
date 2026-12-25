@@ -33,7 +33,7 @@ const Orders = () => {
           {!orders && <RowSkeletons count={3} />}
           {orders && shown.length === 0 && (
             <EmptyState
-              emoji={tab === 'active' ? '🧾' : '📜'}
+              icon8={tab === 'active' ? 'receipt' : 'history'}
               title={tab === 'active' ? 'No active orders' : 'No past orders yet'}
               text={tab === 'active' ? 'Reserve something and you will see it here with its pickup code.' : 'Food you have rescued will be listed here.'}
               action={<Button size="medium" label="Find food" action={() => navigate('/browse')} />}

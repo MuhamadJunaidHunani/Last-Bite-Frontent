@@ -1,5 +1,6 @@
 import { STATUS } from '../../Enums/OrderStatus';
 import Badge from './Badge';
+import Icon8 from './Icon8';
 
 const StatusBadge = ({ status, role = 'buyer', fulfillment }) => {
   const info = STATUS[status];
@@ -7,7 +8,7 @@ const StatusBadge = ({ status, role = 'buyer', fulfillment }) => {
 
   return (
     <Badge tone={info.tone}>
-      <span aria-hidden="true">{info.emoji}</span> {label}
+      <Icon8 name={info.icon8} size={14} /> {label}
     </Badge>
   );
 };

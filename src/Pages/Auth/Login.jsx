@@ -10,7 +10,7 @@ import Field from '../../Components/Forms/Field';
 import getErrorMessage from '../../Helpers/GetErrorMessage';
 import { validateLogin } from '../../Helpers/Validate';
 import { setUser } from '../../Redux/Slices/UserSlice';
-import { pageVariants, spring } from '../../Utils/Motion';
+import { hoverGrow, pageVariants } from '../../Utils/Motion';
 
 // Filled in by "npm run seed" in the backend. Shown in development only.
 const demoAccounts = [
@@ -49,7 +49,7 @@ const Login = () => {
 
   return (
     <motion.div variants={pageVariants} initial="hidden" animate="visible" className="my-auto py-8">
-      <h1 className="text-3xl font-extrabold">Welcome back 👋</h1>
+      <h1 className="text-3xl font-extrabold">Welcome back</h1>
       <p className="mt-1 text-sm text-lText">Sign in to rescue food near you, or to run your shop.</p>
 
       <form
@@ -72,18 +72,17 @@ const Login = () => {
         </Link>
       </p>
 
-      <motion.div whileHover={{ y: -3 }} transition={spring} className="mt-8">
-        <Link to="/sell" className="card flex items-center gap-3 rounded-3xl bg-card p-4">
-          <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-brand">
-            <Store size={24} />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block font-extrabold">Have food left over?</span>
-            <span className="block text-xs text-lText">Restaurants, halls, bakeries, stores and homes can share or sell it here.</span>
-          </span>
-          <ArrowRight size={20} className="shrink-0" />
-        </Link>
-      </motion.div>
+      <section className="mt-6 border-t border-border pt-5 text-center">
+        <p className="text-sm font-extrabold">Have food left over?</p>
+        <motion.div {...hoverGrow} className="mt-2">
+          <Link to="/sell" className="flex h-13 w-full items-center justify-center gap-2 rounded-2xl bg-accent text-base font-extrabold text-primary">
+            <Store size={20} />
+            Sign up to sell or donate
+            <ArrowRight size={18} />
+          </Link>
+        </motion.div>
+        <p className="mt-2 text-xs text-lText">For restaurants, halls, bakeries, stores and homes</p>
+      </section>
 
       {import.meta.env.DEV && (
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2 text-xs text-lText">

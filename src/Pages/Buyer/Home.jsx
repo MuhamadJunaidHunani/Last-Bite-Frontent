@@ -25,6 +25,7 @@ import { formatPrice } from '../../Helpers/Format';
 import useLiveData from '../../Helpers/UseLiveData';
 import useNow from '../../Helpers/UseNow';
 import { itemVariants, lift, listVariants } from '../../Utils/Motion';
+import Icon8 from '../../Components/Cards/Icon8';
 
 const fetchListings = () => getListings();
 const MotionLink = motion.create(Link);
@@ -51,7 +52,7 @@ const matches = {
 const ActiveOrder = ({ order }) => (
   <MotionLink {...lift} to={`/orders/${order._id}`} className="mt-4 flex items-center gap-3 rounded-2xl border-2 border-accent bg-primary p-3">
     <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-xl bg-card text-2xl">
-      {STATUS[order.status].emoji}
+      <Icon8 name={STATUS[order.status].icon8} size={26} />
     </span>
     <span className="min-w-0 flex-1">
       <span className="block text-sm font-extrabold">{STATUS[order.status].buyer}</span>
@@ -183,7 +184,7 @@ const Home = () => {
 
         {listings?.length === 0 && (
           <EmptyState
-            emoji="🍽️"
+            icon8="restaurant"
             title="Nothing to rescue near you right now"
             text="Food is posted through the day, especially around closing time. Check again soon or try another area."
             action={

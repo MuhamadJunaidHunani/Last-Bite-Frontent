@@ -5,6 +5,7 @@ import Stepper from '../Controls/Stepper';
 import Chips from '../Forms/Chips';
 import ChoiceCard from '../Forms/ChoiceCard';
 import Field from '../Forms/Field';
+import Icon8 from '../Cards/Icon8';
 
 const cuts = [30, 50, 70];
 const limits = [1, 2, 5, 10];
@@ -29,8 +30,8 @@ const StepPrice = ({ form, set, errors }) => {
       </section>
 
       <section role="radiogroup" aria-label="Free or paid" className="grid grid-cols-2 gap-2">
-        <ChoiceCard emoji="🤲" title="Give it free" description="A gift for whoever needs it" selected={form.mode === 'donate'} onClick={() => set('mode', 'donate')} />
-        <ChoiceCard emoji="🏷️" title="Sell for less" description="Recover some of your cost" selected={form.mode === 'sell'} onClick={() => set('mode', 'sell')} />
+        <ChoiceCard icon8="donate" title="Give it free" description="A gift for whoever needs it" selected={form.mode === 'donate'} onClick={() => set('mode', 'donate')} />
+        <ChoiceCard icon8="price" title="Sell for less" description="Recover some of your cost" selected={form.mode === 'sell'} onClick={() => set('mode', 'sell')} />
       </section>
 
       {form.mode === 'sell' ? (
@@ -62,7 +63,7 @@ const StepPrice = ({ form, set, errors }) => {
           )}
         </motion.section>
       ) : (
-        <p className="rounded-2xl bg-emerald-600/10 p-3 text-sm">💚 Shown with a FREE badge. Thank you for sharing.</p>
+        <p className="rounded-2xl bg-emerald-600/10 p-3 text-sm"><Icon8 name="done" size={18} /> Shown with a FREE badge. Thank you for sharing.</p>
       )}
 
       <Chips

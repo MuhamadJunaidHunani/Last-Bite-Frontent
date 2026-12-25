@@ -170,7 +170,7 @@ const Composer = () => {
 
   const listing = listings?.find((item) => item._id === sourceId);
   if (sourceId && !listing) {
-    return <EmptyState emoji="🫙" title="That post was not found" action={<Button size="medium" label="Back to my food" action={() => navigate('/seller/listings')} />} />;
+    return <EmptyState icon8="box" title="That post was not found" action={<Button size="medium" label="Back to my food" action={() => navigate('/seller/listings')} />} />;
   }
 
   // The latest post of each name, offered for one tap reposting

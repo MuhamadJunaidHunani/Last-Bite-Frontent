@@ -60,7 +60,7 @@ const Sidebar = ({ openOrders, unread }) => {
       </nav>
 
       <div className="mt-auto flex items-center gap-3 rounded-2xl bg-card p-3">
-        <Avatar photo={user.business.logo} name={user.business.name} emoji={businessType(user.business.category).emoji} className="h-10 w-10 !bg-primary text-xl" />
+        <Avatar photo={user.business.logo} name={user.business.name} icon8={businessType(user.business.category).icon8} className="h-10 w-10 !bg-primary text-xl" />
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-extrabold">{user.business.name}</p>
           <p className="truncate text-xs text-lText">{user.name}</p>

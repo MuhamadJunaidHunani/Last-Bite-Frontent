@@ -14,6 +14,8 @@ import CodeSheet from '../Popups/CodeSheet';
 import Sheet from '../Popups/Sheet';
 import Avatar from './Avatar';
 import StatusBadge from './StatusBadge';
+import Icon8 from './Icon8';
+import Stars from './Stars';
 
 const reasons = {
   rejected: ['Sold out in the shop', 'We are closing early', 'Cannot prepare it in time'],
@@ -88,13 +90,13 @@ const SellerOrderCard = ({ order, onChanged, highlighted = false }) => {
 
       <div className="mt-3 space-y-1 text-sm">
         <p className="font-bold">
-          {delivery ? `🛵 Deliver to ${order.address?.address}, ${order.address?.city}` : `🚶 Pickup by ${formatDay(order.collectBy) === 'Today' ? '' : `${formatDay(order.collectBy)} `}${formatClock(order.collectBy)}`}
+          <Icon8 name={delivery ? 'scooter' : 'walking'} size={18} /> {delivery ? `Deliver to ${order.address?.address}, ${order.address?.city}` : `Pickup by ${formatDay(order.collectBy) === 'Today' ? '' : `${formatDay(order.collectBy)} `}${formatClock(order.collectBy)}`}
         </p>
         {order.note && <p className="text-lText">“{order.note}”</p>}
         {order.reason && <p className="text-xs text-red-500">Reason: {order.reason}</p>}
         {order.rating && (
           <p className="text-xs">
-            <span className="text-highlight">{'★'.repeat(order.rating.stars)}</span> {order.rating.comment}
+            <Stars count={order.rating.stars} /> {order.rating.comment}
           </p>
         )}
       </div>

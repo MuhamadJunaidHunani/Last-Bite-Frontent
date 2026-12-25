@@ -26,7 +26,7 @@ const FoodRow = ({ listing, showShop = true, preview = false }) => {
 
       <div className="flex flex-1 gap-3 p-3">
         <Link to={to} tabIndex={-1} aria-hidden="true" className="shrink-0">
-          <FoodImage photo={photo} type={category} alt="" className="h-24 w-24 rounded-xl" emojiClass="text-4xl" />
+          <FoodImage photo={photo} type={category} alt="" className="h-24 w-24 rounded-xl" iconSize={44} />
         </Link>
 
         <div className="flex min-w-0 flex-1 flex-col">

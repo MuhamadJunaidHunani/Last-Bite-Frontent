@@ -121,7 +121,7 @@ const Browse = () => {
 
         {data?.length === 0 && (
           <EmptyState
-            emoji="🔍"
+            icon8="search"
             title="Nothing matches"
             text="Try another word, or remove a filter or two."
             action={(applied > 0 || q) && <Button size="medium" label="Clear all" action={() => setSearchParams({}, { replace: true })} />}

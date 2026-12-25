@@ -44,7 +44,7 @@ const BuyerSignup = () => {
       setLoading(true);
       const response = await signupUser({ name: form.name, email: form.email, password: form.password, phone: form.phone, role: 'buyer', location: toLocation(form), preferences });
       localStorage.setItem('JWT_TOKEN', response.token);
-      toast.success('Welcome to Last Bite 🎉');
+      toast.success('Welcome to Last Bite');
       dispatch(setUser(response.data));
     } catch (error) {
       toast.error(getErrorMessage(error));
@@ -102,7 +102,7 @@ const BuyerSignup = () => {
             <p className="mb-2 text-sm font-bold">Food you want to see</p>
             <div role="group" aria-label="Food you want to see" className="grid grid-cols-3 gap-2">
               {CATEGORIES.filter((item) => item.value !== 'other').map((item) => (
-                <ChoiceCard key={item.value} multiple emoji={item.emoji} title={item.label} selected={form.categories.includes(item.value)} onClick={() => toggleCategory(item.value)} className="items-center !p-2.5 text-center" />
+                <ChoiceCard key={item.value} multiple icon8={item.icon8} title={item.label} selected={form.categories.includes(item.value)} onClick={() => toggleCategory(item.value)} className="items-center !p-2.5 text-center" />
               ))}
             </div>
           </div>

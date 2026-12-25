@@ -77,7 +77,7 @@ export const untilOptions = (form, business, now) => {
     })
     .map((key) => ({ value: key, label: key === 'close' ? `Till closing (${formatHour(close)})` : PRESETS[key].label }));
 
-  return [...options, { value: 'custom', label: 'Pick a time', emoji: '🗓️' }];
+  return [...options, { value: 'custom', label: 'Pick a time', icon8: 'calendar' }];
 };
 
 export const cookedTime = (form, now) => {

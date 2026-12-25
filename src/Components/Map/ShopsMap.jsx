@@ -45,7 +45,7 @@ const ShopsMap = ({ shops, selected, onSelect, me, focus }) => {
       <FlyTo point={focus} />
       <ClickAway onClick={() => onSelect(null)} />
       {shops.map(({ shop, place, label }) => (
-        <Marker key={shop._id} position={[place.lat, place.lng]} icon={bubbleIcon(`${businessType(shop.category).emoji} ${label}`, selected === shop._id)} zIndexOffset={selected === shop._id ? 1000 : 0} eventHandlers={{ click: () => onSelect(shop._id) }} />
+        <Marker key={shop._id} position={[place.lat, place.lng]} icon={bubbleIcon(label, selected === shop._id, businessType(shop.category).icon8)} zIndexOffset={selected === shop._id ? 1000 : 0} eventHandlers={{ click: () => onSelect(shop._id) }} />
       ))}
       {me && <Marker position={me} icon={meIcon} interactive={false} />}
     </MapContainer>

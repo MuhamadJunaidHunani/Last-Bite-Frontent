@@ -24,6 +24,7 @@ import { isPhone, validateLocation } from '../../Helpers/Validate';
 import { clearCart, selectCartTotal, setCartQuantity, syncCart } from '../../Redux/Slices/CartSlice';
 import { setUser } from '../../Redux/Slices/UserSlice';
 import { store } from '../../Redux/Store';
+import Icon8 from '../../Components/Cards/Icon8';
 
 const noteIdeas = ['Call me when it is ready', 'Please pack it well', 'I may be 10 minutes late'];
 
@@ -87,7 +88,7 @@ const Cart = () => {
     return (
       <>
         <ScreenHeader title="Your rescue bag" />
-        <EmptyState emoji="🛍️" title="Nothing in your bag yet" text="Reserve some food and it will wait here until you confirm." action={<Button size="medium" label="Find food" action={() => navigate('/browse')} />} />
+        <EmptyState icon8="bag" title="Nothing in your bag yet" text="Reserve some food and it will wait here until you confirm." action={<Button size="medium" label="Find food" action={() => navigate('/browse')} />} />
       </>
     );
   }
@@ -136,7 +137,7 @@ const Cart = () => {
     <div className="flex min-h-screen flex-col lg:min-h-[calc(100vh-4rem)]">
       <ScreenHeader title="Your rescue bag" subtitle={shop.name} className="max-w-5xl" />
 
-      {details?.paused && <p className="mx-4 mb-3 rounded-2xl bg-red-500/10 p-3 text-center text-sm font-bold text-red-600 sm:mx-6">⏸ {shop.name} is not taking orders right now. Your bag is kept.</p>}
+      {details?.paused && <p className="mx-4 mb-3 rounded-2xl bg-red-500/10 p-3 text-center text-sm font-bold text-red-600 sm:mx-6"><Icon8 name="pause" size={16} /> {shop.name} is not taking orders right now. Your bag is kept.</p>}
 
       <div className="mx-auto w-full max-w-5xl flex-1 space-y-3 px-4 pb-6 sm:px-6 lg:grid lg:grid-cols-[1.3fr_1fr] lg:items-start lg:gap-4 lg:space-y-0">
         <div className="space-y-3">
@@ -144,7 +145,7 @@ const Cart = () => {
             <ul className="divide-y divide-border">
               {items.map(({ listing, quantity }) => (
                 <motion.li layout key={listing._id} className="flex gap-3 py-3 first:pt-0">
-                  <FoodImage photo={listing.photo} type={listing.category} alt={listing.title} className="h-16 w-16 shrink-0 rounded-2xl" emojiClass="text-3xl" />
+                  <FoodImage photo={listing.photo} type={listing.category} alt={listing.title} className="h-16 w-16 shrink-0 rounded-2xl" iconSize={36} />
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm font-extrabold">{listing.title}</p>
                     <p className="text-xs text-lText">{priceLabel(listing)} each</p>
@@ -165,7 +166,7 @@ const Cart = () => {
           </Card>
 
           <Card title="How do you want it?">
-            <Segmented label="Pickup or delivery" value={delivering ? 'delivery' : 'pickup'} onChange={setFulfillment} options={[{ value: 'pickup', label: '🚶 Pick it up' }, { value: 'delivery', label: '🛵 Delivery', disabled: !canDeliver }]} />
+            <Segmented label="Pickup or delivery" value={delivering ? 'delivery' : 'pickup'} onChange={setFulfillment} options={[{ value: 'pickup', label: <><Icon8 name="walking" size={18} /> Pick it up</> }, { value: 'delivery', label: <><Icon8 name="scooter" size={18} /> Delivery</>, disabled: !canDeliver }]} />
             {!canDeliver && details && <p className="mt-2 text-xs text-lText">{details.delivery?.enabled ? 'Something in your bag can only be picked up, or you are too far for delivery.' : 'This shop does not deliver.'}</p>}
 
             <div className="mt-3 rounded-2xl bg-card p-3 text-sm">

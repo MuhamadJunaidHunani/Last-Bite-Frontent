@@ -12,9 +12,9 @@ const tabOf = (order) => {
 };
 
 const empty = {
-  new: { emoji: '🔔', title: 'No new orders', text: 'Orders that need your answer show up here.' },
-  progress: { emoji: '🛍️', title: 'Nothing to hand over', text: 'Confirmed orders wait here until the customer has the food.' },
-  done: { emoji: '📜', title: 'No finished orders yet', text: 'Completed and cancelled orders are kept here.' },
+  new: { icon8: 'bell', title: 'No new orders', text: 'Orders that need your answer show up here.' },
+  progress: { icon8: 'bag', title: 'Nothing to hand over', text: 'Confirmed orders wait here until the customer has the food.' },
+  done: { icon8: 'history', title: 'No finished orders yet', text: 'Completed and cancelled orders are kept here.' },
 };
 
 const SellerOrders = () => {

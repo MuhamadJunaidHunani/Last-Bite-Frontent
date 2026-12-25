@@ -23,6 +23,8 @@ import getErrorMessage from '../../Helpers/GetErrorMessage';
 import { toLocation } from '../../Helpers/Location';
 import { isPhone, validateLocation } from '../../Helpers/Validate';
 import { setLogout, setUser } from '../../Redux/Slices/UserSlice';
+import Icon8 from '../../Components/Cards/Icon8';
+import IconCredit from '../../Components/Cards/IconCredit';
 
 const fromUser = ({ name, business, location }) => ({
   owner: name,
@@ -126,7 +128,7 @@ const ShopSettings = () => {
             <p className="mb-1.5 text-sm font-bold">Business type</p>
             <button type="button" onClick={() => setSheet('type')} className="flex h-12 w-full items-center justify-between rounded-2xl border border-border bg-field px-4 text-[15px] cursor-pointer">
               <span>
-                {type.emoji} {type.label}
+                <Icon8 name={type.icon8} size={18} /> {type.label}
               </span>
               <span className="text-sm font-bold text-accent">Change</span>
             </button>
@@ -159,6 +161,7 @@ const ShopSettings = () => {
           <MenuRow icon={Moon} label="Dark mode" trailing={<ThemeToggle />} />
           <MenuRow icon={LogOut} label="Log out" danger onClick={() => dispatch(setLogout())} />
         </section>
+        <IconCredit />
       </div>
 
       <AnimatePresence>
@@ -175,7 +178,7 @@ const ShopSettings = () => {
       <Sheet open={sheet === 'type'} onClose={() => setSheet(null)} title="Business type" size="large">
         <div role="radiogroup" aria-label="Business type" className="grid grid-cols-3 gap-2 sm:grid-cols-4">
           {BUSINESS_TYPES.map((item) => (
-            <ChoiceCard key={item.value} emoji={item.emoji} title={item.label} description={item.hint} selected={form.category === item.value} onClick={() => { set('category', item.value); setSheet(null); }} />
+            <ChoiceCard key={item.value} icon8={item.icon8} title={item.label} description={item.hint} selected={form.category === item.value} onClick={() => { set('category', item.value); setSheet(null); }} />
           ))}
         </div>
       </Sheet>

@@ -19,6 +19,7 @@ import getErrorMessage from '../../Helpers/GetErrorMessage';
 import { toLocation } from '../../Helpers/Location';
 import { isPhone, validateAccount, validateLocation } from '../../Helpers/Validate';
 import { setUser } from '../../Redux/Slices/UserSlice';
+import Icon8 from '../../Components/Cards/Icon8';
 
 const steps = [
   { title: 'What kind of place is it?', subtitle: 'This shapes the options you get when you post food.' },
@@ -101,7 +102,7 @@ const SellerOnboarding = () => {
         },
       });
       localStorage.setItem('JWT_TOKEN', response.token);
-      toast.success('Your shop is ready 🎉');
+      toast.success('Your shop is ready');
       dispatch(setUser(response.data));
     } catch (error) {
       toast.error(getErrorMessage(error));
@@ -132,7 +133,7 @@ const SellerOnboarding = () => {
       {step === 0 && (
         <div role="radiogroup" aria-label="Business type" className="grid grid-cols-3 gap-2.5">
           {BUSINESS_TYPES.map((item) => (
-            <ChoiceCard key={item.value} emoji={item.emoji} title={item.label} description={item.hint} selected={form.category === item.value} onClick={() => chooseType(item.value)} />
+            <ChoiceCard key={item.value} icon8={item.icon8} title={item.label} description={item.hint} selected={form.category === item.value} onClick={() => chooseType(item.value)} />
           ))}
         </div>
       )}
@@ -160,7 +161,7 @@ const SellerOnboarding = () => {
       {step === 2 && (
         <>
           <LocationFields value={form} onChange={set} errors={errors} addressLabel="Full pickup address" />
-          {form.category === 'home_kitchen' && <p className="rounded-2xl bg-card p-3 text-xs">🔒 For homes, buyers only see your area until they order.</p>}
+          {form.category === 'home_kitchen' && <p className="rounded-2xl bg-card p-3 text-xs"><Icon8 name="lock" size={18} /> For homes, buyers only see your area until they order.</p>}
         </>
       )}
 
@@ -182,7 +183,7 @@ const SellerOnboarding = () => {
 
           <dl className="space-y-2 rounded-3xl bg-card p-4 text-sm">
             {[
-              ['Shop', `${type.emoji} ${form.name}`],
+              ['Shop', <span key="shop" className="inline-flex items-center gap-1.5"><Icon8 name={type.icon8} size={18} /> {form.name}</span>],
               ['Pickup', [form.address, form.city].filter(Boolean).join(', ')],
               ['Hours', `${formatHour(form.hours.open)} to ${formatHour(form.hours.close)}`],
               ['Delivery', form.delivery.enabled ? `Rs ${form.delivery.fee || 0}, up to ${form.delivery.radiusKm} km` : 'Pickup only'],

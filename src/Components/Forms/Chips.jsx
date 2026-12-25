@@ -1,6 +1,7 @@
 import clsx from 'clsx';
 import { motion } from 'framer-motion';
 import { hoverGrow } from '../../Utils/Motion';
+import Icon8 from '../Cards/Icon8';
 
 // Pills to pick from. With `multiple`, value is a list.
 const Chips = ({ label, hideLabel = false, options, value, onChange, multiple = false, scroll = false, error }) => {
@@ -31,7 +32,7 @@ const Chips = ({ label, hideLabel = false, options, value, onChange, multiple = 
             )}
           >
             {option.icon && <option.icon size={15} aria-hidden="true" />}
-            {option.emoji && <span aria-hidden="true">{option.emoji}</span>}
+            {option.icon8 && <Icon8 name={option.icon8} size={18} />}
             {option.label}
           </motion.button>
         ))}

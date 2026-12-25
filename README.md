@@ -11,6 +11,10 @@ npm run dev
 
 Copy `.env.example` to `.env` and set `VITE_API_URL` to the backend address.
 
+## Deploy (Vercel)
+
+A built site talks to https://last-bite-backend.vercel.app/api/v1. To use another backend, set `VITE_API_URL` in Vercel and redeploy. Icons are from [Icons8](https://icons8.com), whose free use needs the credit link the app shows.
+
 ## Screens
 
 | Route                                                                       | Who can open it |

@@ -7,6 +7,7 @@ import { formatClock, formatDateTime, formatDay, formatPrice } from '../../Helpe
 import { lift } from '../../Utils/Motion';
 import Avatar from './Avatar';
 import StatusBadge from './StatusBadge';
+import Stars from './Stars';
 
 const MotionLink = motion.create(Link);
 
@@ -18,7 +19,7 @@ const OrderCard = ({ order }) => {
   return (
     <MotionLink {...lift} to={`/orders/${order._id}`} className="card block rounded-3xl bg-primary p-4">
       <div className="flex items-center gap-3">
-        <Avatar photo={order.seller.logo} name={order.seller.name} emoji={businessType(order.seller.category).emoji} className="h-12 w-12 text-2xl" />
+        <Avatar photo={order.seller.logo} name={order.seller.name} icon8={businessType(order.seller.category).icon8} className="h-12 w-12 text-2xl" />
         <div className="min-w-0 flex-1">
           <p className="truncate font-extrabold">{order.seller.name}</p>
           <p className="truncate text-xs text-lText">{summary}</p>
@@ -47,7 +48,7 @@ const OrderCard = ({ order }) => {
                 <Star size={13} /> Rate it
               </span>
             )}
-            {order.rating && <span aria-label={`You gave ${order.rating.stars} stars`}>{'★'.repeat(order.rating.stars)}</span>}
+            {order.rating && <Stars count={order.rating.stars} label={`You gave ${order.rating.stars} stars`} />}
           </>
         )}
       </div>

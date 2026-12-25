@@ -31,6 +31,7 @@ import useCart from '../../Helpers/UseCart';
 import useLiveData from '../../Helpers/UseLiveData';
 import useNow from '../../Helpers/UseNow';
 import { selectCartTotal, setCartQuantity } from '../../Redux/Slices/CartSlice';
+import Icon8 from '../../Components/Cards/Icon8';
 
 const FoodDetail = () => {
   const { id } = useParams();
@@ -47,7 +48,7 @@ const FoodDetail = () => {
     return (
       <>
         <ScreenHeader title="Food" />
-        <EmptyState emoji="🫙" title="This food is gone" text="It may have been collected or taken down." action={<Button size="medium" label="See what else is there" action={() => navigate('/')} />} />
+        <EmptyState icon8="box" title="This food is gone" text="It may have been collected or taken down." action={<Button size="medium" label="See what else is there" action={() => navigate('/')} />} />
       </>
     );
   }
@@ -93,7 +94,7 @@ const FoodDetail = () => {
       <div className="mx-auto w-full max-w-5xl flex-1 px-4 pb-6 sm:px-6 lg:grid lg:grid-cols-2 lg:items-start lg:gap-8">
         <div className="relative lg:sticky lg:top-36">
           <motion.div initial={{ opacity: 0, scale: 0.97 }} animate={{ opacity: 1, scale: 1 }}>
-            <FoodImage photo={food.photo} type={food.category} alt={food.title} className="aspect-[4/3] w-full rounded-2xl" emojiClass="text-8xl" />
+            <FoodImage photo={food.photo} type={food.category} alt={food.title} className="aspect-[4/3] w-full rounded-2xl" iconSize={96} />
           </motion.div>
         </div>
 
@@ -120,7 +121,7 @@ const FoodDetail = () => {
           )}
 
           <Link to={`/shop/${food.seller._id}`} className="card mt-4 flex items-center gap-3 rounded-3xl bg-primary p-3">
-            <Avatar photo={food.seller.logo} name={food.seller.name} emoji={type.emoji} className="h-12 w-12 text-2xl" />
+            <Avatar photo={food.seller.logo} name={food.seller.name} icon8={type.icon8} className="h-12 w-12 text-2xl" />
             <span className="min-w-0 flex-1">
               <span className="block truncate font-extrabold">{food.seller.name}</span>
               <span className="flex items-center gap-1 text-xs text-lText">
@@ -178,7 +179,7 @@ const FoodDetail = () => {
               <ul aria-label="Food details" className="mt-3 flex flex-wrap gap-1.5">
                 {food.tags.map((tag) => (
                   <li key={tag} className="rounded-full bg-card px-2.5 py-1 text-xs font-bold">
-                    {tagLabel(tag).emoji} {tag.startsWith('contains') ? `Contains ${tagLabel(tag).label.toLowerCase()}` : tagLabel(tag).label}
+                    <Icon8 name={tagLabel(tag).icon8} size={15} /> {tag.startsWith('contains') ? `Contains ${tagLabel(tag).label.toLowerCase()}` : tagLabel(tag).label}
                   </li>
                 ))}
               </ul>
