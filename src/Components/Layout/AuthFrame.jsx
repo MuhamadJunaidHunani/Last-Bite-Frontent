@@ -1,47 +1,34 @@
-import { motion } from 'framer-motion';
+import { CalendarClock, HandHeart, Leaf, Store } from 'lucide-react';
 import { Outlet } from 'react-router-dom';
 import ThemeToggle from '../Controls/ThemeToggle';
 import Brand from './Brand';
 
-const plates = [
-  { emoji: '🍛', className: 'top-[9%] right-[12%] h-24 w-24 text-5xl', delay: 0 },
-  { emoji: '🥐', className: 'top-[15%] right-[42%] h-16 w-16 text-3xl', delay: 0.8 },
-  { emoji: '🍬', className: 'bottom-[24%] right-[8%] h-20 w-20 text-4xl', delay: 0.4 },
-  { emoji: '🥦', className: 'bottom-[9%] right-[34%] h-14 w-14 text-2xl', delay: 1.2 },
-];
-
 const points = [
-  ['🤲', 'Free food from wedding halls, caterers and homes'],
-  ['🎁', 'Surprise bags from bakeries and restaurants'],
-  ['🛒', 'Groceries close to expiry at a fraction of the price'],
+  [HandHeart, 'Free food from wedding halls, caterers and homes'],
+  [Store, 'What bakeries and restaurants have left at closing'],
+  [CalendarClock, 'Groceries close to expiry at a fraction of the price'],
 ];
 
 // Signed-out screens: the idea on the left (large screens), the form on the right
 const AuthFrame = () => (
   <div className="min-h-screen lg:grid lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)]">
-    <aside className="sticky top-0 hidden h-screen flex-col justify-between overflow-hidden bg-card p-12 lg:flex">
+    <aside className="sticky top-0 hidden h-screen flex-col justify-between bg-card p-12 lg:flex">
       <Brand />
-      {plates.map((plate) => (
-        <motion.span key={plate.emoji} aria-hidden="true" animate={{ y: [0, -12, 0] }} transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut', delay: plate.delay }} className={`softShadow absolute flex items-center justify-center rounded-full bg-primary ${plate.className}`}>
-          {plate.emoji}
-        </motion.span>
-      ))}
-      <div className="relative max-w-md">
-        <h2 className="text-4xl leading-tight font-extrabold">
+      <div className="max-w-md">
+        <Leaf size={34} className="text-accent" />
+        <h2 className="mt-4 text-4xl leading-tight font-extrabold">
           Good food should not end up <span className="text-accent">in the bin.</span>
         </h2>
-        <ul className="mt-7 space-y-3">
-          {points.map(([emoji, text]) => (
-            <li key={text} className="flex items-center gap-3 text-sm font-semibold">
-              <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-primary text-xl">
-                {emoji}
-              </span>
+        <ul className="mt-7 divide-y divide-secondary/10 border-y border-secondary/10">
+          {points.map(([Icon, text]) => (
+            <li key={text} className="flex items-center gap-3 py-3.5 text-sm font-semibold">
+              <Icon size={19} className="shrink-0 text-accent" />
               {text}
             </li>
           ))}
         </ul>
       </div>
-      <p className="relative text-xs text-lText">Share what is left over. Someone nearby needs it.</p>
+      <p className="text-xs text-lText">Share what is left over. Someone nearby needs it.</p>
     </aside>
 
     <main className="flex min-h-screen flex-col px-4 sm:px-8">

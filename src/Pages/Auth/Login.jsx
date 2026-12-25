@@ -73,7 +73,7 @@ const Login = () => {
       </p>
 
       <motion.div whileHover={{ y: -3 }} transition={spring} className="mt-8">
-        <Link to="/sell" className="softShadow flex items-center gap-3 rounded-3xl bg-card p-4">
+        <Link to="/sell" className="card flex items-center gap-3 rounded-3xl bg-card p-4">
           <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary text-brand">
             <Store size={24} />
           </span>

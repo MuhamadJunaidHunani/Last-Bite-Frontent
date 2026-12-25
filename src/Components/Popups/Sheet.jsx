@@ -49,7 +49,7 @@ const Sheet = ({ open, onClose, title, subtitle, footer, size = 'medium', childr
             animate={wide ? { opacity: 1, scale: 1, y: 0 } : { y: 0 }}
             exit={wide ? { opacity: 0, scale: 0.95, y: 16 } : { y: '100%' }}
             transition={{ type: 'spring', stiffness: 380, damping: 36 }}
-            className={clsx('relative flex max-h-[92dvh] w-full flex-col rounded-t-3xl bg-background shadow-2xl outline-none sm:rounded-3xl', sizes[size])}
+            className={clsx('relative flex max-h-[92dvh] w-full flex-col rounded-t-3xl bg-background outline-none sm:rounded-3xl', sizes[size])}
           >
             <span className="mx-auto mt-2 h-1.5 w-10 shrink-0 rounded-full bg-border sm:hidden" />
             <header className="flex items-start justify-between gap-3 px-5 pt-3 pb-3 sm:pt-5">

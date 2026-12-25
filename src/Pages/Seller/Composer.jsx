@@ -5,7 +5,7 @@ import { useLocation, useNavigate, useParams, useSearchParams } from 'react-rout
 import { toast } from 'react-toastify';
 import { createListing, getMyListings, updateListing } from '../../Apis/Listing';
 import EmptyState from '../../Components/Cards/EmptyState';
-import FoodCard from '../../Components/Cards/FoodCard';
+import FoodRow from '../../Components/Cards/FoodRow';
 import StepFood from '../../Components/Composer/StepFood';
 import StepPickup from '../../Components/Composer/StepPickup';
 import StepPrice from '../../Components/Composer/StepPrice';
@@ -14,12 +14,12 @@ import Wizard from '../../Components/Layout/Wizard';
 import Loader from '../../Components/Loaders/Loader';
 import Sheet from '../../Components/Popups/Sheet';
 import getErrorMessage from '../../Helpers/GetErrorMessage';
-import { initialForm, scheduleOf, toPayload, validateStep, withCategory } from '../../Helpers/ListingForm';
+import { cookedTime, initialForm, scheduleOf, toPayload, validateStep, withCategory } from '../../Helpers/ListingForm';
 import useLiveData from '../../Helpers/UseLiveData';
 import useNow from '../../Helpers/UseNow';
 
 const titles = [
-  { title: 'What are you sharing?', subtitle: 'Choose a kind, add a photo and a name.' },
+  { title: 'What would go to waste?', subtitle: 'Say why, add a real photo and a name.' },
   { title: 'How much and what price?', subtitle: 'Free or for less than usual.' },
   { title: 'When can it be collected?', subtitle: 'And a few things that keep people safe.' },
 ];
@@ -33,6 +33,10 @@ const previewOf = (form, business, now) => {
 
   return {
     _id: 'preview',
+    reason: form.reason,
+    reasonNote: form.reasonNote,
+    bestBefore: form.bestBefore ? new Date(`${form.bestBefore}T23:59:00`) : undefined,
+    preparedAt: form.category === 'meals' ? (cookedTime(form, now) ?? undefined) : undefined,
     photo: form.photo,
     category: form.category || 'other',
     title: form.title || 'Name of your food',
@@ -136,18 +140,18 @@ const ComposerForm = ({ listing, editing, type, previous }) => {
         </Wizard>
       </div>
 
-      <aside className="hidden w-72 shrink-0 lg:block">
+      <aside className="hidden w-80 shrink-0 lg:block">
         <div className="sticky top-6">
           <p className="mb-2 text-xs font-extrabold tracking-wide text-lText uppercase">What buyers will see</p>
           <div inert>
-            <FoodCard listing={preview} />
+            <FoodRow listing={preview} preview />
           </div>
         </div>
       </aside>
 
       <Sheet open={previewOpen} onClose={() => setPreviewOpen(false)} title="What buyers will see" size="small" footer={<Button label="Back to the form" action={() => setPreviewOpen(false)} />}>
         <div inert>
-          <FoodCard listing={preview} />
+          <FoodRow listing={preview} preview />
         </div>
       </Sheet>
     </div>

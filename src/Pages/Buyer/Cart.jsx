@@ -28,7 +28,7 @@ import { store } from '../../Redux/Store';
 const noteIdeas = ['Call me when it is ready', 'Please pack it well', 'I may be 10 minutes late'];
 
 const Card = ({ title, children }) => (
-  <section className="softShadow rounded-3xl bg-primary p-4">
+  <section className="card rounded-3xl bg-primary p-4">
     {title && <h2 className="mb-3 text-sm font-extrabold">{title}</h2>}
     {children}
   </section>
@@ -86,8 +86,8 @@ const Cart = () => {
   if (!items.length) {
     return (
       <>
-        <ScreenHeader title="Your bag" />
-        <EmptyState emoji="🛍️" title="Your bag is empty" text="Add some food and it will wait here for you." action={<Button size="medium" label="Find food" action={() => navigate('/browse')} />} />
+        <ScreenHeader title="Your rescue bag" />
+        <EmptyState emoji="🛍️" title="Nothing in your bag yet" text="Reserve some food and it will wait here until you confirm." action={<Button size="medium" label="Find food" action={() => navigate('/browse')} />} />
       </>
     );
   }
@@ -134,7 +134,7 @@ const Cart = () => {
 
   return (
     <div className="flex min-h-screen flex-col lg:min-h-[calc(100vh-4rem)]">
-      <ScreenHeader title="Your bag" subtitle={shop.name} className="max-w-5xl" />
+      <ScreenHeader title="Your rescue bag" subtitle={shop.name} className="max-w-5xl" />
 
       {details?.paused && <p className="mx-4 mb-3 rounded-2xl bg-red-500/10 p-3 text-center text-sm font-bold text-red-600 sm:mx-6">⏸ {shop.name} is not taking orders right now. Your bag is kept.</p>}
 
@@ -231,7 +231,7 @@ const Cart = () => {
         </div>
       </div>
 
-      <div className="barShadow sticky bottom-0 z-20 bg-primary px-4 py-3">
+      <div className="barLine sticky bottom-0 z-20 bg-primary px-4 py-3">
         <div className="mx-auto max-w-5xl lg:max-w-xl">
           <Button label={total === 0 ? 'Reserve free food' : `Place order · ${formatPrice(total)}`} action={order} loading={placing} disabled={details?.paused} />
         </div>

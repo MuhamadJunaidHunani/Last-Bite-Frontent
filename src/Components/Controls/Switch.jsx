@@ -10,7 +10,7 @@ const Switch = ({ checked, onChange, label, description, disabled = false }) => 
         {description && <span className="block text-xs text-lText">{description}</span>}
       </span>
       <span className={clsx('relative h-7 w-12 shrink-0 rounded-full transition-colors', checked ? 'bg-accent' : 'bg-lText/30')}>
-        <motion.span layout transition={spring} className={clsx('absolute top-1 h-5 w-5 rounded-full bg-white shadow', checked ? 'right-1' : 'left-1')} />
+        <motion.span layout transition={spring} className={clsx('absolute top-1 h-5 w-5 rounded-full bg-white', checked ? 'right-1' : 'left-1')} />
       </span>
     </button>
   );

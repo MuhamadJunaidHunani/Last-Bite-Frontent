@@ -1,5 +1,5 @@
 // The buyer's filters live in the page address, so going back keeps them
-const lists = ['category', 'sellerType', 'diet', 'avoid'];
+const lists = ['reason', 'category', 'sellerType', 'diet', 'avoid'];
 const values = ['mode', 'maxPrice', 'minDiscount', 'delivery', 'maxKm', 'endsWithin', 'minQuantity', 'sort'];
 
 export const SORTS = [

@@ -17,7 +17,7 @@ const ListingCard = ({ listing, now, onEnd }) => {
   const editable = state === 'live' || state === 'soldout';
 
   return (
-    <motion.article layout className="softShadow rounded-3xl bg-primary p-3">
+    <motion.article layout className="card rounded-3xl bg-primary p-3">
       <div className="flex gap-3">
         <FoodImage photo={listing.photo} type={listing.category} alt={listing.title} className="h-20 w-20 shrink-0 rounded-2xl" emojiClass="text-3xl" />
         <div className="min-w-0 flex-1">

@@ -1,60 +1,56 @@
 import clsx from 'clsx';
 import { motion } from 'framer-motion';
-import { Bell, ChevronDown, ChevronRight, MapPin, Search, SlidersHorizontal } from 'lucide-react';
+import { AlarmClock, Bell, Bike, ChevronDown, HandHeart, Leaf, MapPin, Navigation, Search, SlidersHorizontal } from 'lucide-react';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link, useNavigate, useOutletContext } from 'react-router-dom';
 import { getListings } from '../../Apis/Listing';
 import { getOrders } from '../../Apis/Order';
+import { getStats } from '../../Apis/User';
 import EmptyState from '../../Components/Cards/EmptyState';
-import FoodCard from '../../Components/Cards/FoodCard';
+import FoodRow from '../../Components/Cards/FoodRow';
 import Rail from '../../Components/Cards/Rail';
 import ShopCard from '../../Components/Cards/ShopCard';
 import Button from '../../Components/Controls/Button';
 import IconButton from '../../Components/Controls/IconButton';
 import ThemeToggle from '../../Components/Controls/ThemeToggle';
 import Chips from '../../Components/Forms/Chips';
-import { CardSkeletons } from '../../Components/Loaders/Skeleton';
+import { RowSkeletons } from '../../Components/Loaders/Skeleton';
 import FilterSheet from '../../Components/Popups/FilterSheet';
 import LocationSheet from '../../Components/Popups/LocationSheet';
-import { CATEGORIES } from '../../Enums/Categories';
 import { OPEN_STATUSES, STATUS } from '../../Enums/OrderStatus';
+import { REASONS } from '../../Enums/Reasons';
 import { parseFilters, toQuery } from '../../Helpers/Filters';
+import { formatPrice } from '../../Helpers/Format';
 import useLiveData from '../../Helpers/UseLiveData';
 import useNow from '../../Helpers/UseNow';
 import { itemVariants, lift, listVariants } from '../../Utils/Motion';
 
 const fetchListings = () => getListings();
 const MotionLink = motion.create(Link);
+const NEAR_KM = 3;
 
 const quickChoices = [
   { value: 'all', label: 'All' },
-  { value: 'now', label: 'Pick up now', emoji: '⚡' },
-  { value: 'free', label: 'Free', emoji: '🤲' },
-  { value: 'delivery', label: 'Delivery', emoji: '🛵' },
-  { value: 'halal', label: 'Halal', emoji: '☪️' },
-  { value: 'cheap', label: 'Under Rs 300', emoji: '💸' },
+  { value: 'near', label: 'Near me', icon: Navigation },
+  { value: 'expiring', label: 'Expiring soon', icon: AlarmClock },
+  { value: 'free', label: 'Free', icon: HandHeart },
+  { value: 'delivery', label: 'Delivery', icon: Bike },
 ];
 
 const matches = {
   all: () => true,
-  now: (item, now) => new Date(item.availableFrom) <= now,
+  near: (item) => item.distanceKm != null && item.distanceKm <= NEAR_KM,
+  // Within a day, whether that is closing time or the date on the pack
+  expiring: (item, now) => new Date(item.availableUntil) - now <= 24 * 3600000,
   free: (item) => item.price === 0,
   delivery: (item) => item.delivery,
-  halal: (item) => item.tags.includes('halal'),
-  cheap: (item) => item.price <= 300,
 };
-
-const banners = [
-  { to: '/browse?mode=donate', emoji: '🤲', title: 'Free food near you', text: 'From halls, homes and kitchens', className: 'bg-card' },
-  { to: '/browse?category=surprise', emoji: '🎁', title: 'Surprise bags', text: 'Bakery and restaurant picks for much less', className: 'buttonSolid text-primary' },
-  { to: '/browse?endsWithin=60&sort=ending', emoji: '⏰', title: 'Last hour deals', text: 'Collect before closing time', className: 'bg-highlight text-[#1b1d17]' },
-];
 
 // The most useful thing first: an order that still needs collecting
 const ActiveOrder = ({ order }) => (
-  <MotionLink {...lift} to={`/orders/${order._id}`} className="softShadow mt-4 flex items-center gap-3 rounded-3xl border-2 border-accent bg-primary p-3">
-    <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-2xl bg-card text-2xl">
+  <MotionLink {...lift} to={`/orders/${order._id}`} className="mt-4 flex items-center gap-3 rounded-2xl border-2 border-accent bg-primary p-3">
+    <span aria-hidden="true" className="flex h-11 w-11 items-center justify-center rounded-xl bg-card text-2xl">
       {STATUS[order.status].emoji}
     </span>
     <span className="min-w-0 flex-1">
@@ -77,7 +73,7 @@ const shopsFrom = (listings) => {
     entry.items += 1;
     shops.set(item.seller._id, entry);
   }
-  return [...shops.values()];
+  return [...shops.values()].sort((a, b) => (a.distanceKm ?? Infinity) - (b.distanceKm ?? Infinity));
 };
 
 const Home = () => {
@@ -88,28 +84,27 @@ const Home = () => {
   const [locationOpen, setLocationOpen] = useState(false);
   const [filtersOpen, setFiltersOpen] = useState(false);
   const [quick, setQuick] = useState('all');
+  const [reason, setReason] = useState('');
 
   const { data: listings, reload } = useLiveData(fetchListings, 30000, `home:${user._id}`);
   const { data: orders } = useLiveData(getOrders, 15000, `orders:${user._id}`);
+  const { data: stats } = useLiveData(getStats, 60000, `stats:${user._id}`);
   const activeOrder = orders?.find((order) => OPEN_STATUSES.includes(order.status));
 
   const place = user.location?.address || user.location?.city;
-  const ending = (listings ?? []).filter((item) => new Date(item.availableFrom) <= now && new Date(item.availableUntil) - now < 6 * 3600000).sort((a, b) => new Date(a.availableUntil) - new Date(b.availableUntil));
-  const rails = [
-    { title: '⏳ Ending soon', subtitle: 'Save these before they are gone', to: '/browse?sort=ending', items: ending },
-    { title: '🤲 Free to collect', subtitle: 'Shared, no payment needed', to: '/browse?mode=donate', items: (listings ?? []).filter((item) => item.mode === 'donate') },
-    { title: '🎁 Surprise bags', subtitle: 'A mix of today’s unsold favourites', to: '/browse?category=surprise', items: (listings ?? []).filter((item) => item.category === 'surprise') },
-    { title: '🔥 Half price or better', to: '/browse?minDiscount=50&mode=sell&sort=discount', items: (listings ?? []).filter((item) => item.mode === 'sell' && item.discount >= 50) },
-  ];
+  const reasons = REASONS.map((item) => ({ ...item, count: (listings ?? []).filter((food) => food.reason === item.value).length })).filter((item) => item.count > 0);
+  const shown = (listings ?? [])
+    .filter((item) => matches[quick](item, now) && (!reason || item.reason === reason))
+    .sort((a, b) => (quick === 'near' ? a.distanceKm - b.distanceKm : new Date(a.availableUntil) - new Date(b.availableUntil)));
   const shops = shopsFrom(listings ?? []);
-  const grid = (listings ?? []).filter((item) => matches[quick](item, now));
+  const needsPin = quick === 'near' && user.location?.lat == null;
 
   return (
     <div className="mx-auto max-w-6xl px-4 sm:px-6">
       <header className="flex items-center gap-3 pt-4 lg:pt-6">
         <button type="button" onClick={() => setLocationOpen(true)} className="min-w-0 flex-1 text-left cursor-pointer">
           <span className="flex items-center gap-1 text-[11px] font-bold tracking-wide text-lText uppercase">
-            Food near <ChevronDown size={13} />
+            Rescuing near <ChevronDown size={13} />
           </span>
           <span className="flex items-center gap-1.5">
             <MapPin size={17} className="shrink-0 text-accent" />
@@ -125,15 +120,16 @@ const Home = () => {
       </header>
 
       <h1 className="mt-5 text-[1.9rem] leading-[1.15] font-extrabold sm:text-4xl">
-        Rescue good food
+        Food that needs
         <br />
-        <span className="text-accent">before it’s gone.</span>
+        <span className="text-accent">a home today.</span>
       </h1>
+      <p className="mt-1.5 text-sm text-lText">Leftover, unsold and near-expiry food around you, before it is thrown away.</p>
 
       <div className="mt-4 flex gap-2">
-        <Link to="/browse?focus=1" className="softShadow flex h-13 flex-1 items-center gap-3 rounded-2xl bg-primary px-4 text-sm text-lText">
+        <Link to="/browse?focus=1" className="card flex h-13 flex-1 items-center gap-3 rounded-2xl bg-primary px-4 text-sm text-lText">
           <Search size={19} />
-          Search biryani, bread, milk, shops...
+          Search roti, biryani, milk, places...
         </Link>
         <motion.button type="button" whileTap={{ scale: 0.92 }} onClick={() => setFiltersOpen(true)} aria-label="Filters" className="buttonSolid flex h-13 w-13 items-center justify-center rounded-2xl text-primary cursor-pointer">
           <SlidersHorizontal size={20} />
@@ -142,89 +138,89 @@ const Home = () => {
 
       {activeOrder && <ActiveOrder order={activeOrder} />}
 
-      <nav aria-label="Food types" className="noScrollbar -mx-4 mt-5 flex gap-3 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6">
-        {CATEGORIES.filter((item) => item.value !== 'other').map((item) => (
-          <MotionLink key={item.value} {...lift} to={`/browse?category=${item.value}`} className="flex w-[4.5rem] shrink-0 flex-col items-center gap-1.5">
-            <span aria-hidden="true" className="softShadow flex h-16 w-16 items-center justify-center rounded-full bg-primary text-3xl">
-              {item.emoji}
-            </span>
-            <span className="text-center text-[11px] leading-tight font-bold">{item.label}</span>
-          </MotionLink>
-        ))}
-      </nav>
+      {stats?.meals > 0 && (
+        <Link to="/profile" className="mt-4 flex items-center gap-2.5 rounded-2xl bg-card px-4 py-3 text-sm">
+          <Leaf size={18} className="shrink-0 text-accent" />
+          <span>
+            You have saved <strong>{stats.meals} items</strong> from the bin and <strong className="whitespace-nowrap">{formatPrice(stats.saved)}</strong>.
+          </span>
+        </Link>
+      )}
 
-      <div className="noScrollbar -mx-4 mt-5 flex snap-x gap-3 overflow-x-auto px-4 pb-2 sm:-mx-6 sm:px-6 lg:grid lg:grid-cols-3 lg:overflow-visible">
-        {banners.map((banner) => (
-          <MotionLink key={banner.to} {...lift} to={banner.to} className={clsx('flex w-[82%] shrink-0 snap-start items-center justify-between gap-3 rounded-3xl p-5 sm:w-80 lg:w-auto', banner.className)}>
-            <span>
-              <span className="block text-lg leading-tight font-extrabold">{banner.title}</span>
-              <span className="mt-0.5 block text-xs opacity-80">{banner.text}</span>
-              <span className="mt-3 inline-flex items-center gap-0.5 text-xs font-extrabold">
-                Explore <ChevronRight size={14} />
-              </span>
-            </span>
-            <span aria-hidden="true" className="text-5xl">
-              {banner.emoji}
-            </span>
-          </MotionLink>
-        ))}
-      </div>
+      {reasons.length > 0 && (
+        <section className="mt-5">
+          <h2 className="text-sm font-extrabold">Why is it going cheap?</h2>
+          <div className="noScrollbar -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6">
+            {reasons.map(({ value, chip, count, Icon }) => (
+              <motion.button
+                key={value}
+                type="button"
+                whileTap={{ scale: 0.95 }}
+                aria-pressed={reason === value}
+                onClick={() => setReason((current) => (current === value ? '' : value))}
+                className={clsx('flex w-[7.25rem] shrink-0 flex-col items-start gap-2 rounded-2xl border p-3 text-left cursor-pointer', reason === value ? 'border-secondary bg-secondary text-primary' : 'border-border bg-primary')}
+              >
+                <Icon size={20} className={reason === value ? '' : 'text-accent'} />
+                <span className="text-xs leading-tight font-extrabold">{chip}</span>
+                <span className="mt-auto text-[11px] opacity-70">
+                  {count} {count === 1 ? 'post' : 'posts'}
+                </span>
+              </motion.button>
+            ))}
+          </div>
+        </section>
+      )}
 
-      {!listings && (
-        <div className="mt-8">
-          <CardSkeletons />
+      <section className="mt-5">
+        <Chips label="Quick filters" hideLabel scroll options={quickChoices} value={quick} onChange={setQuick} />
+
+        <div className="mt-4 mb-3 flex items-baseline justify-between gap-3">
+          <h2 className="text-lg font-extrabold">{quick === 'near' ? `Within ${NEAR_KM} km of you` : 'Rescue these first'}</h2>
+          {listings && <span className="shrink-0 text-xs text-lText">{quick === 'near' ? 'Nearest first' : 'Least time left first'}</span>}
         </div>
-      )}
 
-      {listings?.length === 0 && (
-        <EmptyState
-          emoji="🍽️"
-          title="Nothing near you right now"
-          text="Food is posted through the day, especially around closing time. Check again soon or try another area."
-          action={
-            <>
-              <Button size="medium" label="Change location" action={() => setLocationOpen(true)} />
-              <Button size="medium" variant="outline" label="Check again" action={reload} />
-            </>
-          }
-        />
-      )}
+        {!listings && <RowSkeletons />}
 
-      {rails.map(
-        (rail) =>
-          rail.items.length > 0 && (
-            <Rail key={rail.title} title={rail.title} subtitle={rail.subtitle} to={rail.to}>
-              {rail.items.slice(0, 10).map((item) => (
-                <FoodCard key={item._id} listing={item} className="w-60 shrink-0 snap-start" />
-              ))}
-            </Rail>
-          )
-      )}
+        {listings?.length === 0 && (
+          <EmptyState
+            emoji="🍽️"
+            title="Nothing to rescue near you right now"
+            text="Food is posted through the day, especially around closing time. Check again soon or try another area."
+            action={
+              <>
+                <Button size="medium" label="Change location" action={() => setLocationOpen(true)} />
+                <Button size="medium" variant="outline" label="Check again" action={reload} />
+              </>
+            }
+          />
+        )}
+
+        {needsPin ? (
+          <div className="rounded-2xl border border-border bg-primary p-5 text-center">
+            <p className="text-sm">Add your exact location to see what is near you.</p>
+            <Button size="medium" label="Set my location" action={() => setLocationOpen(true)} className="mt-3" />
+          </div>
+        ) : (
+          listings?.length > 0 && shown.length === 0 && <p className="py-10 text-center text-sm text-lText">Nothing matches this right now.</p>
+        )}
+
+        {!needsPin && shown.length > 0 && (
+          <motion.div key={`${quick}-${reason}`} variants={listVariants} initial="hidden" animate="visible" className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {shown.map((item) => (
+              <motion.div key={item._id} variants={itemVariants}>
+                <FoodRow listing={item} />
+              </motion.div>
+            ))}
+          </motion.div>
+        )}
+      </section>
 
       {shops.length > 0 && (
-        <Rail title="🏪 Shops near you">
+        <Rail title="Places sharing near you">
           {shops.slice(0, 12).map((entry) => (
             <ShopCard key={entry.shop._id} shop={entry.shop} distanceKm={entry.distanceKm} items={entry.items} className="w-64 shrink-0 snap-start" />
           ))}
         </Rail>
-      )}
-
-      {listings?.length > 0 && (
-        <section className="mt-6">
-          <h2 className="mb-3 text-lg font-extrabold">All food near you</h2>
-          <Chips label="Quick filters" hideLabel scroll options={quickChoices} value={quick} onChange={setQuick} />
-          {grid.length === 0 ? (
-            <p className="py-10 text-center text-sm text-lText">Nothing matches this right now.</p>
-          ) : (
-            <motion.div key={quick} variants={listVariants} initial="hidden" animate="visible" className="mt-4 grid grid-cols-1 gap-4 min-[430px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-              {grid.map((item) => (
-                <motion.div key={item._id} variants={itemVariants}>
-                  <FoodCard listing={item} />
-                </motion.div>
-              ))}
-            </motion.div>
-          )}
-        </section>
       )}
 
       <LocationSheet open={locationOpen} onClose={() => setLocationOpen(false)} onSaved={reload} />

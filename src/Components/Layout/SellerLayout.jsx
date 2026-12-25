@@ -86,7 +86,7 @@ const TabBar = ({ openOrders }) => {
   );
 
   return (
-    <nav aria-label="Main" className="barShadow fixed inset-x-0 bottom-0 z-30 flex h-[4.5rem] items-center justify-around rounded-t-[1.75rem] bg-primary px-2 lg:hidden">
+    <nav aria-label="Main" className="barLine fixed inset-x-0 bottom-0 z-30 flex h-[4.5rem] items-center justify-around rounded-t-[1.75rem] bg-primary px-2 lg:hidden">
       {links.slice(0, 2).map(tab)}
       <Link to="/seller/new" aria-label="Share food" className="buttonSolid relative -mt-7 flex h-15 w-15 items-center justify-center rounded-full border-4 border-background text-primary">
         <Plus size={28} />

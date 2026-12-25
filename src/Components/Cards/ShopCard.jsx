@@ -13,7 +13,7 @@ const ShopCard = ({ shop, items, distanceKm, className = '' }) => {
   const type = businessType(shop.category);
 
   return (
-    <MotionLink {...lift} to={`/shop/${shop._id}`} className={`softShadow block overflow-hidden rounded-3xl bg-primary ${className}`}>
+    <MotionLink {...lift} to={`/shop/${shop._id}`} className={`card block overflow-hidden rounded-3xl bg-primary ${className}`}>
       {shop.cover ? <img src={pictureSource(shop.cover)} alt="" loading="lazy" className="h-24 w-full object-cover" /> : <div className="flex h-24 w-full items-center justify-center bg-card text-4xl">{type.emoji}</div>}
       <div className="flex items-center gap-2.5 p-3">
         <Avatar photo={shop.logo} name={shop.name} emoji={type.emoji} className="h-11 w-11 text-xl" />

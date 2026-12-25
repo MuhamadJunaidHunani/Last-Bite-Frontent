@@ -19,7 +19,7 @@ const StepPrice = ({ form, set, errors }) => {
 
   return (
     <>
-      <section className="softShadow rounded-3xl bg-primary p-4 text-center">
+      <section className="card rounded-3xl bg-primary p-4 text-center">
         <p className="mb-3 text-sm font-bold">How much do you have?</p>
         <Stepper size="large" value={form.quantity} max={10000} onChange={(value) => set('quantity', value)} />
         <div className="mt-4 flex justify-center">

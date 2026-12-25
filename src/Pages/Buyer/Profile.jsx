@@ -57,7 +57,7 @@ const Profile = () => {
 
         <section aria-label="Your impact" className="grid grid-cols-3 gap-2">
           {tiles.map((tile, index) => (
-            <motion.div key={tile.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.07 }} className="softShadow rounded-3xl bg-primary p-3 text-center">
+            <motion.div key={tile.label} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: index * 0.07 }} className="card rounded-3xl bg-primary p-3 text-center">
               <span aria-hidden="true" className="text-2xl">
                 {tile.emoji}
               </span>
@@ -67,13 +67,13 @@ const Profile = () => {
           ))}
         </section>
 
-        <section className="softShadow divide-y divide-border rounded-3xl bg-primary">
+        <section className="card divide-y divide-border rounded-3xl bg-primary">
           <MenuRow icon={Receipt} label="My orders" detail="Active and past" to="/orders" />
           <MenuRow icon={Heart} label="Saved shops" detail="Your favourite places" to="/saved" />
           <MenuRow icon={Bell} label="Notifications" detail={unread ? `${unread} new` : 'Order updates'} to="/notifications" />
         </section>
 
-        <section className="softShadow divide-y divide-border rounded-3xl bg-primary">
+        <section className="card divide-y divide-border rounded-3xl bg-primary">
           <MenuRow icon={UserRound} label="Personal details" detail={[user.name, user.phone].filter(Boolean).join(' · ')} onClick={() => setSheet('details')} />
           <MenuRow icon={MapPin} label="Address" detail={[user.location?.address, user.location?.city].filter(Boolean).join(', ') || 'Not set yet'} onClick={() => setSheet('location')} />
           <MenuRow icon={Salad} label="Food preferences" detail={tastes || 'Not set yet'} onClick={() => setSheet('preferences')} />
@@ -81,7 +81,7 @@ const Profile = () => {
           <MenuRow icon={Moon} label="Dark mode" trailing={<ThemeToggle />} />
         </section>
 
-        <section className="softShadow divide-y divide-border rounded-3xl bg-primary">
+        <section className="card divide-y divide-border rounded-3xl bg-primary">
           <MenuRow icon={Store} label="Share food as a business" detail="Sign out and register your shop" onClick={sell} />
           <MenuRow icon={LogOut} label="Log out" danger onClick={() => dispatch(setLogout())} />
         </section>

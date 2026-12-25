@@ -30,6 +30,7 @@ const Chips = ({ label, hideLabel = false, options, value, onChange, multiple = 
               isChosen(option.value) ? 'border-secondary bg-secondary text-primary' : 'border-border bg-primary hover:border-lText/50'
             )}
           >
+            {option.icon && <option.icon size={15} aria-hidden="true" />}
             {option.emoji && <span aria-hidden="true">{option.emoji}</span>}
             {option.label}
           </motion.button>

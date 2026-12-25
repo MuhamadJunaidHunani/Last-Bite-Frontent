@@ -1,6 +1,6 @@
 import clsx from 'clsx';
 import { motion } from 'framer-motion';
-import { ArrowDownUp, Search, SlidersHorizontal, X } from 'lucide-react';
+import { AlarmClock, ArrowDownUp, Bike, HandHeart, Navigation, Search, SlidersHorizontal, X } from 'lucide-react';
 import { useCallback, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { useSearchParams } from 'react-router-dom';
@@ -12,20 +12,20 @@ import IconButton from '../../Components/Controls/IconButton';
 import ScreenHeader from '../../Components/Layout/ScreenHeader';
 import { RowSkeletons } from '../../Components/Loaders/Skeleton';
 import FilterSheet from '../../Components/Popups/FilterSheet';
-import { CATEGORIES } from '../../Enums/Categories';
+import { REASONS } from '../../Enums/Reasons';
 import { countFilters, parseFilters, SORTS, toQuery } from '../../Helpers/Filters';
 import useDebounced from '../../Helpers/UseDebounced';
 import useLiveData from '../../Helpers/UseLiveData';
 import { itemVariants, listVariants } from '../../Utils/Motion';
 
 const toggles = [
-  { key: 'mode', value: 'donate', label: '🤲 Free' },
-  { key: 'delivery', value: 'true', label: '🛵 Delivery' },
-  { key: 'endsWithin', value: '60', label: '⏰ Ends in 1h' },
-  { key: 'maxPrice', value: '300', label: '💸 Under Rs 300' },
-  { key: 'minDiscount', value: '50', label: '🔥 50% off' },
-  { key: 'diet', value: 'halal', label: '☪️ Halal' },
-  { key: 'diet', value: 'vegetarian', label: '🥗 Vegetarian' },
+  { key: 'maxKm', value: '3', label: 'Near me', Icon: Navigation },
+  { key: 'endsWithin', value: '1440', label: 'Expiring soon', Icon: AlarmClock },
+  { key: 'mode', value: 'donate', label: 'Free', Icon: HandHeart },
+  { key: 'delivery', value: 'true', label: 'Delivery', Icon: Bike },
+  { key: 'maxPrice', value: '300', label: 'Under Rs 300' },
+  { key: 'diet', value: 'halal', label: 'Halal' },
+  { key: 'diet', value: 'vegetarian', label: 'Vegetarian' },
 ];
 
 const Chip = ({ active, onClick, children }) => (
@@ -73,7 +73,7 @@ const Browse = () => {
       </ScreenHeader>
 
       <div className="mx-auto max-w-5xl px-4 sm:px-6">
-        <div className="softShadow flex h-13 items-center gap-3 rounded-2xl bg-primary px-4 focus-within:ring-2 focus-within:ring-accent/40">
+        <div className="card flex h-13 items-center gap-3 rounded-2xl bg-primary px-4 focus-within:ring-2 focus-within:ring-accent/40">
           <Search size={19} className="shrink-0 text-lText" />
           <input
             type="search"
@@ -95,14 +95,15 @@ const Browse = () => {
         <div className="noScrollbar -mx-4 mt-3 flex gap-2 overflow-x-auto px-4 py-0.5 sm:-mx-6 sm:px-6">
           {toggles.map((item) => (
             <Chip key={item.label} active={isOn(item)} onClick={() => toggle(item)}>
+              {item.Icon && <item.Icon size={14} />}
               {item.label}
             </Chip>
           ))}
         </div>
-        <div className="noScrollbar -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 py-0.5 sm:-mx-6 sm:px-6">
-          {CATEGORIES.map((item) => (
-            <Chip key={item.value} active={filters.category.includes(item.value)} onClick={() => toggle({ key: 'category', value: item.value })}>
-              <span aria-hidden="true">{item.emoji}</span> {item.label}
+        <div aria-label="Why it is going cheap" role="group" className="noScrollbar -mx-4 mt-2 flex gap-2 overflow-x-auto px-4 py-0.5 sm:-mx-6 sm:px-6">
+          {REASONS.map(({ value, chip, Icon }) => (
+            <Chip key={value} active={filters.reason.includes(value)} onClick={() => toggle({ key: 'reason', value })}>
+              <Icon size={14} /> {chip}
             </Chip>
           ))}
         </div>

@@ -53,7 +53,7 @@ const SellerOrderCard = ({ order, onChanged, highlighted = false }) => {
   };
 
   return (
-    <motion.article layout id={`order-${order._id}`} className={clsx('softShadow rounded-3xl bg-primary p-4', highlighted && 'ring-2 ring-highlight')}>
+    <motion.article layout id={`order-${order._id}`} className={clsx('card rounded-3xl bg-primary p-4', highlighted && 'ring-2 ring-highlight')}>
       <header className="flex items-center gap-3">
         <Avatar name={order.buyer.name} className="h-11 w-11 text-sm" />
         <div className="min-w-0 flex-1">

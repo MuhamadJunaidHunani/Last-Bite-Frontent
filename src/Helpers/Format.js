@@ -6,6 +6,9 @@ export const formatPrice = (amount) => `Rs ${number.format(amount ?? 0)}`;
 // A missing price only happens in the preview of a post that is still being typed
 export const priceLabel = ({ price, mode }) => (mode === 'donate' || price === 0 ? 'Free' : price == null ? 'Your price' : formatPrice(price));
 
+// "free", "57% cheaper" or "cheaper", to finish the sentence "Why it is ..."
+export const priceTag = ({ price, discount }) => (price === 0 ? 'free' : discount > 0 ? `${discount}% cheaper` : 'cheaper');
+
 const singular = { portions: 'portion', plates: 'plate', items: 'item', boxes: 'box', bags: 'bag', packs: 'pack', litres: 'litre' };
 
 export const unitName = (unit) => singular[unit] ?? unit;
@@ -52,6 +55,19 @@ export const timeLeft = (until, now) => {
 };
 
 export const isUrgent = (until, now) => new Date(until) - now < 2 * 3600000;
+
+// The clock on a post: packaged food goes by its date, the rest by how long is left
+export const urgencyLabel = ({ availableFrom, availableUntil, bestBefore }, now = Date.now()) => {
+  const left = new Date(availableUntil) - now;
+  if (left <= 0) return 'Ended';
+  if (availableFrom && new Date(availableFrom) > now + 60000) return `From ${clockAndDay(availableFrom, now)}`;
+  if (bestBefore) return `Best before ${formatDay(bestBefore, now).replace('Today', 'today').replace('Tomorrow', 'tomorrow')}`;
+
+  const minutes = Math.ceil(left / 60000);
+  if (minutes < 60) return `${minutes} min left`;
+  if (minutes < 24 * 60) return `${Math.floor(minutes / 60)}h ${minutes % 60}m left`;
+  return `${Math.ceil(minutes / 1440)} days left`;
+};
 
 export const relativeTime = (date, now = Date.now()) => {
   const seconds = (now - new Date(date)) / 1000;

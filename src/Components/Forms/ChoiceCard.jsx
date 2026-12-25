@@ -13,7 +13,7 @@ const ChoiceCard = ({ selected, onClick, emoji, title, description, multiple = f
       aria-checked={selected}
       aria-label={title}
       onClick={onClick}
-      className={clsx('relative flex flex-col items-start rounded-2xl border-2 bg-primary p-3.5 text-left cursor-pointer transition-colors', selected ? 'border-accent' : 'border-transparent softShadow', className)}
+      className={clsx('relative flex flex-col items-start rounded-2xl border-2 bg-primary p-3.5 text-left cursor-pointer transition-colors', selected ? 'border-accent' : 'border-transparent card', className)}
     >
       <motion.span animate={{ scale: selected ? [1, 1.25, 1] : 1 }} transition={{ duration: 0.3 }} aria-hidden="true" className="text-3xl leading-none">
         {emoji}

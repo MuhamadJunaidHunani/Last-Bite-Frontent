@@ -97,7 +97,7 @@ const ShopPage = () => {
       </div>
 
       <div className="px-4 sm:px-6">
-        <div className="softShadow relative -mt-10 rounded-3xl bg-primary p-4">
+        <div className="card relative -mt-10 rounded-3xl bg-primary p-4">
           <div className="flex items-start gap-3">
             <Avatar photo={shop.logo} name={shop.name} emoji={type.emoji} className="h-16 w-16 text-3xl" />
             <div className="min-w-0 flex-1">

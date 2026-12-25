@@ -1,5 +1,5 @@
 import { AnimatePresence, motion } from 'framer-motion';
-import { LocateFixed, X } from 'lucide-react';
+import { AlarmClock, Bike, HandHeart, LocateFixed, X } from 'lucide-react';
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
@@ -20,9 +20,9 @@ const fetchNearby = () => getListings({ sort: 'nearest' });
 
 const options = [
   { value: 'all', label: 'All' },
-  { value: 'free', label: 'Free', emoji: '🤲' },
-  { value: 'ending', label: 'Ending soon', emoji: '⏰' },
-  { value: 'delivery', label: 'Delivery', emoji: '🛵' },
+  { value: 'free', label: 'Free', icon: HandHeart },
+  { value: 'ending', label: 'Expiring soon', icon: AlarmClock },
+  { value: 'delivery', label: 'Delivery', icon: Bike },
 ];
 
 // One bubble per shop, showing its cheapest food
@@ -52,7 +52,7 @@ const Explore = () => {
 
   const shown = (data ?? []).filter((item) => {
     if (filter === 'free') return item.price === 0;
-    if (filter === 'ending') return new Date(item.availableUntil) - now < 3 * 3600000;
+    if (filter === 'ending') return new Date(item.availableUntil) - now <= 24 * 3600000;
     if (filter === 'delivery') return item.delivery;
     return true;
   });
@@ -90,7 +90,7 @@ const Explore = () => {
 
         <AnimatePresence mode="wait">
           {active ? (
-            <motion.div key={active.shop._id} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} transition={spring} className="softShadow pointer-events-auto w-full max-w-xl rounded-3xl bg-background p-3">
+            <motion.div key={active.shop._id} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 40, opacity: 0 }} transition={spring} className="card pointer-events-auto w-full max-w-xl rounded-3xl bg-background p-3">
               <div className="flex items-center justify-between gap-2 px-1">
                 <Link to={`/shop/${active.shop._id}`} className="min-w-0">
                   <h2 className="truncate font-extrabold">{active.shop.name}</h2>
@@ -110,7 +110,7 @@ const Explore = () => {
               </div>
             </motion.div>
           ) : (
-            <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="softShadow pointer-events-auto rounded-full bg-primary px-4 py-2 text-xs font-bold">
+            <motion.p key="hint" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="card pointer-events-auto rounded-full bg-primary px-4 py-2 text-xs font-bold">
               {!data ? 'Looking for food...' : shops.length ? `${shops.length} place${shops.length === 1 ? '' : 's'} with food. Tap one.` : 'No food here right now'}
             </motion.p>
           )}

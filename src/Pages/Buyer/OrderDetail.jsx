@@ -123,7 +123,7 @@ const OrderDetail = () => {
           </motion.p>
         )}
 
-        <section className="softShadow rounded-3xl bg-primary p-5">
+        <section className="card rounded-3xl bg-primary p-5">
           <div className="text-center">
             <motion.span key={order.status} initial={{ scale: 0, rotate: -30 }} animate={{ scale: 1, rotate: 0 }} transition={spring} aria-hidden="true" className="inline-flex h-20 w-20 items-center justify-center rounded-full bg-card text-4xl">
               {info.emoji}
@@ -152,7 +152,7 @@ const OrderDetail = () => {
         </section>
 
         {order.status === 'completed' && !order.rating && (
-          <section className="softShadow rounded-3xl bg-primary p-5 text-center">
+          <section className="card rounded-3xl bg-primary p-5 text-center">
             <h2 className="font-extrabold">How was it?</h2>
             <p className="mb-2 text-xs text-lText">Your rating helps others trust good shops.</p>
             <StarRating value={stars} onChange={setStars} />
@@ -171,7 +171,7 @@ const OrderDetail = () => {
           </p>
         )}
 
-        <section className="softShadow rounded-3xl bg-primary p-4">
+        <section className="card rounded-3xl bg-primary p-4">
           <div className="flex items-center gap-3">
             <Avatar photo={shop.logo} name={shop.name} emoji={businessType(shop.category).emoji} className="h-12 w-12 text-2xl" />
             <Link to={`/shop/${shop._id}`} className="min-w-0 flex-1">
@@ -195,7 +195,7 @@ const OrderDetail = () => {
           )}
         </section>
 
-        <section className="softShadow rounded-3xl bg-primary p-4 text-sm">
+        <section className="card rounded-3xl bg-primary p-4 text-sm">
           <h2 className="mb-2 font-extrabold">Your order</h2>
           <ul className="space-y-1.5">
             {order.items.map((item) => (

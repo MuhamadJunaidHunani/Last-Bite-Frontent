@@ -21,7 +21,7 @@ const Segmented = ({ options, value, onChange, label }) => {
             onClick={() => onChange(option.value)}
             className={clsx('relative h-10 flex-1 rounded-xl px-1 text-sm font-bold whitespace-nowrap cursor-pointer disabled:cursor-not-allowed disabled:opacity-40', !selected && 'text-lText')}
           >
-            {selected && <motion.span layoutId={`segment-${id}`} transition={spring} className="softShadow absolute inset-0 rounded-xl bg-primary" />}
+            {selected && <motion.span layoutId={`segment-${id}`} transition={spring} className="card absolute inset-0 rounded-xl bg-primary" />}
             <span className="relative">
               {option.label}
               {option.count > 0 && <span className="ml-1.5 rounded-full bg-highlight px-1.5 text-[11px] text-[#1b1d17]">{option.count}</span>}

@@ -70,7 +70,7 @@ const TopNav = ({ unread, count }) => {
 };
 
 const TabBar = ({ count }) => (
-  <nav aria-label="Main" className="barShadow fixed inset-x-0 bottom-0 z-30 flex h-[4.5rem] items-center justify-around rounded-t-[1.75rem] bg-primary px-2 lg:hidden">
+  <nav aria-label="Main" className="barLine fixed inset-x-0 bottom-0 z-30 flex h-[4.5rem] items-center justify-around rounded-t-[1.75rem] bg-primary px-2 lg:hidden">
     {tabs.map(({ to, label, Icon, end, main }) => (
       <NavLink key={to} to={to} end={end} aria-label={label} className="relative flex min-w-14 flex-col items-center">
         {({ isActive }) =>
@@ -95,12 +95,12 @@ const TabBar = ({ count }) => (
   </nav>
 );
 
-// "View your bag" strip, the fastest way to checkout
+// "Your rescue bag" strip, the fastest way to checkout
 const BagBar = ({ count, total, lifted }) => (
   <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} transition={spring} className={clsx('pointer-events-none fixed inset-x-0 z-20 px-4 lg:bottom-6', lifted ? 'bottom-24' : 'bottom-4')}>
     <Link to="/cart" className="buttonSolid pointer-events-auto mx-auto flex h-14 max-w-md items-center gap-3 rounded-2xl px-4 text-sm font-extrabold text-primary">
       <span className="flex h-8 min-w-8 items-center justify-center rounded-xl bg-highlight px-2 text-[#1b1d17]">{count}</span>
-      View your bag
+      Your rescue bag
       <span className="ml-auto">{total === 0 ? 'Free' : formatPrice(total)}</span>
       <ChevronRight size={18} />
     </Link>

@@ -43,7 +43,7 @@ const Notifications = () => {
         <motion.ul variants={listVariants} initial="hidden" animate="visible" className="space-y-2">
           {items?.map((item) => (
             <motion.li key={item._id} variants={itemVariants}>
-              <Link to={item.link || '#'} className={clsx('softShadow flex gap-3 rounded-3xl p-4', item.read ? 'bg-primary' : 'bg-card')}>
+              <Link to={item.link || '#'} className={clsx('card flex gap-3 rounded-3xl p-4', item.read ? 'bg-primary' : 'bg-card')}>
                 <span className={clsx('mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full', item.read ? 'bg-border' : 'bg-highlight')} />
                 <span className="min-w-0 flex-1">
                   <span className="block text-sm font-extrabold">{item.title}</span>

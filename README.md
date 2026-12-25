@@ -1,6 +1,8 @@
 # Last Bite - Frontend
 
-React + Vite (JavaScript), Tailwind CSS v4, Redux Toolkit, React Router.
+Food rescue: surplus, near-expiry and leftover food, sold cheap or given away before it is wasted.
+
+React + Vite (JavaScript), Tailwind CSS v4, Redux Toolkit, React Router, Framer Motion, Leaflet.
 
 ```bash
 npm install
@@ -9,32 +11,26 @@ npm run dev
 
 Copy `.env.example` to `.env` and set `VITE_API_URL` to the backend address.
 
-## Routes
+## Screens
 
-| Route                                                     | Who can open it |
-| --------------------------------------------------------- | --------------- |
-| `/login` (everyone), `/signup` (buyers), `/sell` (givers) | Signed out      |
-| `/`, `/reservations`                                      | Buyers          |
-| `/seller`, `/seller/post`                                 | Givers          |
+| Route                                                                       | Who can open it |
+| --------------------------------------------------------------------------- | --------------- |
+| `/login`, `/signup` (buyers), `/sell` (anyone with food to share)           | Signed out      |
+| `/`, `/browse`, `/explore`, `/food/:id`, `/shop/:id`, `/cart`, `/orders`, `/profile`, `/saved` | Buyers |
+| `/seller`, `/seller/orders`, `/seller/listings`, `/seller/new`, `/seller/shop` | Sellers      |
 
-Guards are in `src/Authentication`. Light and dark colors are in `src/Styles/Index.css`.
+Guards are in `src/Authentication`.
 
-## Questions that follow the answers
+## Design rules
 
-- `src/Enums/GiverTypes.js`: wedding hall, bakery, grocery store, or other (restaurant, fruit & veg, dairy, something else).
-- `src/Enums/FoodTypes.js`: which food each giver is offered, and whether it has a countdown or an expiry date. The backend has the same rules in `Utils/FoodTypes.js`; change both together.
+- The reason a post is cheap comes first, before the price (`src/Enums/Reasons.js`, `src/Components/Cards/ReasonTag.jsx`).
+- Flat: thin borders (`.card`), no drop shadows or gradients.
+- Real phone photos only, no stock or AI pictures.
+- Colors are in `src/Styles/Index.css`, light and dark: `#E5E8CE` for soft backgrounds, `#789575` used sparingly.
 
-The currency is set in `src/Helpers/Format.js`.
+## Where things are
 
-## Animations
-
-Framer Motion. Reuse the presets in `src/Utils/Motion.js`, the pop-up in `src/Components/Popups/Modal.jsx` and `src/Components/Motion/SmoothHeight.jsx`.
-
-## Colors
-
-Set in `src/Styles/Index.css` for light and dark.
-
-| Token   | Light     | Use                                        |
-| ------- | --------- | ------------------------------------------ |
-| `card`  | `#E5E8CE` | Pale Sage Ivory: cards and soft backgrounds |
-| `brand` | `#789575` | Muted Forest Sage: small brand details only |
+- `src/Enums/BusinessTypes.js`, `Categories.js`: the kinds of sellers and food. The backend has the same lists in `Utils/Constants.js`.
+- `src/Helpers/ListingForm.js`: the "share food" form and its limits (mirrors `Utils/ListingSchemas.js`).
+- `src/Helpers/Format.js`: currency and time wording.
+- `src/Utils/Motion.js`: animation presets.

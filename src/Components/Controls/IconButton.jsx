@@ -12,7 +12,7 @@ const IconButton = ({ label, onClick, count = 0, className = '', children, ...pr
       whileHover={{ scale: 1.06 }}
       whileTap={{ scale: 0.92 }}
       transition={spring}
-      className={clsx('softShadow relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary cursor-pointer', className)}
+      className={clsx('card relative flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-primary cursor-pointer', className)}
       {...props}
     >
       {children}

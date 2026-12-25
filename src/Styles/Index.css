@@ -23,9 +23,8 @@
   --accent: #46643f;
   --highlight: #f5a524;
 
-  --buttonTop: #2c2f26;
-  --buttonBottom: #151610;
-  --shadow: rgb(62 72 42 / 0.1);
+  --solid: #23261e;
+  --reason: #9a5b00;
 }
 
 .dark {
@@ -42,9 +41,8 @@
   --accent: #a9c5a5;
   --highlight: #f5a524;
 
-  --buttonTop: #f6f7ec;
-  --buttonBottom: #e5e8ce;
-  --shadow: rgb(0 0 0 / 0.4);
+  --solid: #eef0e0;
+  --reason: #f0b04a;
 }
 
 @theme inline {
@@ -58,6 +56,7 @@
   --color-brand: var(--brand);
   --color-accent: var(--accent);
   --color-highlight: var(--highlight);
+  --color-reason: var(--reason);
 }
 
 @layer base {
@@ -85,17 +84,17 @@
 }
 
 @layer components {
+  /* Flat on purpose: thin lines separate things, no drop shadows */
   .buttonSolid {
-    background: linear-gradient(180deg, var(--buttonTop), var(--buttonBottom));
-    box-shadow: 0 6px 16px var(--shadow);
+    background: var(--solid);
   }
 
-  .softShadow {
-    box-shadow: 0 8px 26px var(--shadow);
+  .card {
+    border: 1px solid var(--border);
   }
 
-  .barShadow {
-    box-shadow: 0 -6px 24px var(--shadow);
+  .barLine {
+    border-top: 1px solid var(--border);
   }
 
   /* Picture stand-in: the food's emoji on a soft tint */
@@ -137,7 +136,6 @@
   font-family: inherit;
   font-size: 14px;
   font-weight: 600;
-  box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
 }
 
 @media only screen and (max-width: 480px) {
@@ -165,7 +163,6 @@
 .mapPin {
   font-size: 34px;
   line-height: 36px;
-  filter: drop-shadow(0 3px 3px rgb(0 0 0 / 0.35));
 }
 
 .mapBubble {
@@ -181,7 +178,6 @@
   padding: 4px 10px;
   font-size: 12px;
   font-weight: 700;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.3);
 }
 
 .mapBubble.selected {

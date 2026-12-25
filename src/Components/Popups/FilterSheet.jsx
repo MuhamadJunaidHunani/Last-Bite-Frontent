@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { getListings } from '../../Apis/Listing';
 import { BUSINESS_TYPES } from '../../Enums/BusinessTypes';
 import { CATEGORIES } from '../../Enums/Categories';
+import { REASONS } from '../../Enums/Reasons';
 import { CONTENT_TAGS, DIET_TAGS } from '../../Enums/Tags';
 import { parseFilters, SORTS, toQuery } from '../../Helpers/Filters';
 import useDebounced from '../../Helpers/UseDebounced';
@@ -12,7 +13,8 @@ import Chips from '../Forms/Chips';
 import Sheet from './Sheet';
 
 const any = { value: '', label: 'Any' };
-const paid = [{ value: '', label: 'Everything' }, { value: 'donate', label: 'Free only', emoji: '🤲' }, { value: 'sell', label: 'Paid deals', emoji: '🏷️' }];
+const paid = [{ value: '', label: 'Everything' }, { value: 'donate', label: 'Free only' }, { value: 'sell', label: 'Low price' }];
+const reasons = REASONS.map((item) => ({ value: item.value, label: item.chip, icon: item.Icon }));
 const prices = [any, ...['200', '500', '1000', '2000'].map((value) => ({ value, label: `Up to Rs ${value}` }))];
 const discounts = [any, ...['30', '50', '70'].map((value) => ({ value, label: `${value}% off or more` }))];
 const distances = [any, ...['1', '3', '5', '10', '25'].map((value) => ({ value, label: `${value} km` }))];
@@ -67,6 +69,9 @@ const FilterForm = ({ open, onClose, filters, q, onApply }) => {
     >
       <Section title="Sort by">
         <Chips label="Sort by" hideLabel options={SORTS} value={draft.sort || 'recommended'} onChange={set('sort')} />
+      </Section>
+      <Section title="Why it is going cheap">
+        <Chips label="Reason" hideLabel multiple options={reasons} value={draft.reason} onChange={set('reason')} />
       </Section>
       <Section title="Price">
         <Chips label="Free or paid" hideLabel options={paid} value={draft.mode} onChange={set('mode')} />

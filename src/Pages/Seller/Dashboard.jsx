@@ -31,7 +31,7 @@ const MotionLink = motion.create(Link);
 const quickActions = [
   { to: '/seller/new?type=surprise', emoji: '🎁', title: 'Surprise bag', text: 'Closing soon? 30 seconds', className: 'buttonSolid text-primary' },
   { to: '/seller/new?type=donate', emoji: '🤲', title: 'Donate', text: 'Share leftovers free', className: 'bg-card' },
-  { to: '/seller/new', emoji: '➕', title: 'Sell food', text: 'Any item, any amount', className: 'bg-primary softShadow' },
+  { to: '/seller/new', emoji: '➕', title: 'Sell food', text: 'Any item, any amount', className: 'bg-primary card' },
 ];
 
 const Dashboard = () => {
@@ -119,11 +119,11 @@ const Dashboard = () => {
             </>
           );
           return tile.to ? (
-            <Link key={tile.label} to={tile.to} className="softShadow rounded-2xl bg-primary p-3">
+            <Link key={tile.label} to={tile.to} className="card rounded-2xl bg-primary p-3">
               {content}
             </Link>
           ) : (
-            <div key={tile.label} className="softShadow rounded-2xl bg-primary p-3">
+            <div key={tile.label} className="card rounded-2xl bg-primary p-3">
               {content}
             </div>
           );

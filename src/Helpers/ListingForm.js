@@ -86,6 +86,8 @@ export const cookedTime = (form, now) => {
 };
 
 export const blankForm = (business) => ({
+  reason: '',
+  reasonNote: '',
   category: '',
   title: '',
   description: '',
@@ -125,6 +127,9 @@ const fromListing = (listing, business, editing) => {
 
   return {
     ...base,
+    reason: listing.reason ?? '',
+    // A note is about one occasion, so it is only kept while changing that same post
+    reasonNote: editing ? (listing.reasonNote ?? '') : '',
     title: listing.title,
     description: listing.description ?? '',
     photo: listing.photo ?? null,
@@ -169,6 +174,7 @@ export const validateStep = (step, form, business, now) => {
   const errors = {};
 
   if (step === 0) {
+    if (!form.reason) errors.reason = 'Say why this food is going cheap or free';
     if (!form.category) errors.category = 'Choose what kind of food it is';
     if (form.title.trim().length < 3) errors.title = 'Give it a name of at least 3 letters';
   }
@@ -224,6 +230,8 @@ export const toPayload = (form, business, now) => {
   return {
     title: form.title.trim(),
     description: form.description.trim(),
+    reason: form.reason,
+    reasonNote: form.reasonNote.trim(),
     category: form.category,
     unit: form.unit,
     quantity,

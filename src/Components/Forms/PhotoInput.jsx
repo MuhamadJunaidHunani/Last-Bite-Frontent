@@ -66,7 +66,7 @@ const PhotoInput = ({ value, onChange, shape = 'wide', label = 'Add a photo', hi
       </label>
 
       {source && (
-        <button type="button" onClick={() => onChange(null)} aria-label={`Remove ${label.toLowerCase()}`} className="softShadow absolute top-1.5 right-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-primary cursor-pointer">
+        <button type="button" onClick={() => onChange(null)} aria-label={`Remove ${label.toLowerCase()}`} className="card absolute top-1.5 right-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-primary cursor-pointer">
           <Trash2 size={15} />
         </button>
       )}

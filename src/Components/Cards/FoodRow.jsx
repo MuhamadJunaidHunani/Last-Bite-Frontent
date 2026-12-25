@@ -1,52 +1,66 @@
 import { motion } from 'framer-motion';
-import { Bike, Plus } from 'lucide-react';
+import { Check } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { formatDistance, formatQuantity } from '../../Helpers/Format';
+import { formatDistance, formatQuantity, relativeTime } from '../../Helpers/Format';
 import useCart from '../../Helpers/UseCart';
-import DealBadge from './DealBadge';
 import FoodImage from './FoodImage';
 import Price from './Price';
-import TimeBadge from './TimeBadge';
+import { ReasonLine } from './ReasonTag';
+import Urgency from './Urgency';
 
-// One line in a list, with a quick add button
-const FoodRow = ({ listing, showShop = true }) => {
-  const { _id, photo, category, title, description, seller, distanceKm, delivery, remaining, unit, availableFrom, availableUntil } = listing;
-  const { add, quantityOf } = useCart();
-  const inCart = quantityOf(_id);
+// The post card: why it is here and how long is left on top, the food underneath
+const FoodRow = ({ listing, showShop = true, preview = false }) => {
+  const { _id, photo, category, title, seller, distanceKm, remaining, unit, reasonNote, preparedAt } = listing;
+  // The preview on the seller's side has no bag around it
+  const cart = useCart();
+  const inCart = preview ? 0 : cart.quantityOf(_id);
+  const to = `/food/${_id}`;
+  const story = reasonNote ? `“${reasonNote}”` : preparedAt ? `Cooked ${relativeTime(preparedAt).toLowerCase()}` : '';
 
   return (
-    <motion.article whileHover={{ y: -2 }} className="softShadow relative flex gap-3 rounded-3xl bg-primary p-3">
-      <Link to={`/food/${_id}`} className="relative shrink-0">
-        <FoodImage photo={photo} type={category} alt={title} className="h-28 w-28 rounded-2xl" emojiClass="text-4xl" />
-        <DealBadge listing={listing} className="absolute -top-1 -left-1" />
-      </Link>
+    <motion.article whileHover={preview ? undefined : { y: -2 }} className="card flex h-full flex-col rounded-2xl bg-primary">
+      <div className="flex items-center justify-between gap-2 border-b border-border px-3 py-2">
+        <ReasonLine listing={listing} />
+        <Urgency listing={listing} />
+      </div>
 
-      <Link to={`/food/${_id}`} className="min-w-0 flex-1 pr-8">
-        <h3 className="line-clamp-2 text-sm leading-snug font-extrabold">{title}</h3>
-        <p className="truncate text-xs text-lText">{showShop ? [seller.name, formatDistance(distanceKm)].filter(Boolean).join(' · ') : description || formatQuantity(remaining, unit)}</p>
-        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
-          <TimeBadge from={availableFrom} until={availableUntil} className="!bg-card" />
-          {delivery && (
-            <span className="flex items-center gap-1 text-[11px] text-lText">
-              <Bike size={13} /> Delivers
-            </span>
-          )}
-        </div>
-        <div className="mt-1.5 flex items-center gap-2">
-          <Price listing={listing} />
-          {showShop && <span className="text-[11px] text-lText">· {formatQuantity(remaining, unit)} left</span>}
-        </div>
-      </Link>
+      <div className="flex flex-1 gap-3 p-3">
+        <Link to={to} tabIndex={-1} aria-hidden="true" className="shrink-0">
+          <FoodImage photo={photo} type={category} alt="" className="h-24 w-24 rounded-xl" emojiClass="text-4xl" />
+        </Link>
 
-      <motion.button
-        type="button"
-        whileTap={{ scale: 0.82 }}
-        onClick={() => add(listing)}
-        aria-label={`Add ${title}`}
-        className="buttonSolid absolute right-3 bottom-3 flex h-9 min-w-9 items-center justify-center rounded-full px-2 text-sm font-extrabold text-primary cursor-pointer"
-      >
-        {inCart > 0 ? inCart : <Plus size={18} />}
-      </motion.button>
+        <div className="flex min-w-0 flex-1 flex-col">
+          <Link to={to} className="min-w-0">
+            <h3 className="line-clamp-2 text-sm leading-snug font-extrabold">{title}</h3>
+            <p className="truncate text-xs text-lText">{[showShop && seller.name, formatDistance(distanceKm), !showShop && formatQuantity(remaining, unit)].filter(Boolean).join(' · ')}</p>
+            {story && <p className="mt-0.5 truncate text-xs italic">{story}</p>}
+          </Link>
+
+          <div className="mt-auto flex items-end justify-between gap-2 pt-1.5">
+            <Link to={to} className="min-w-0">
+              <Price listing={listing} />
+              {showShop && <span className="block text-[11px] text-lText">{formatQuantity(remaining, unit)} left</span>}
+            </Link>
+            {!preview && (
+              <motion.button
+                type="button"
+                whileTap={{ scale: 0.94 }}
+                onClick={() => cart.add(listing)}
+                aria-label={`Reserve ${title}`}
+                className="flex h-9 shrink-0 items-center gap-1 rounded-xl border border-secondary px-3 text-xs font-extrabold cursor-pointer hover:bg-card"
+              >
+                {inCart > 0 ? (
+                  <>
+                    <Check size={14} /> {inCart} in bag
+                  </>
+                ) : (
+                  'Reserve'
+                )}
+              </motion.button>
+            )}
+          </div>
+        </div>
+      </div>
     </motion.article>
   );
 };

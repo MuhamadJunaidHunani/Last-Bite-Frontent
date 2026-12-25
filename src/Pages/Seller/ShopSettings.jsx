@@ -45,7 +45,7 @@ const fromUser = ({ name, business, location }) => ({
 const locationKeys = ['address', 'city', 'lat', 'lng'];
 
 const Card = ({ title, children }) => (
-  <section className="softShadow space-y-4 rounded-3xl bg-primary p-4">
+  <section className="card space-y-4 rounded-3xl bg-primary p-4">
     <h2 className="font-extrabold">{title}</h2>
     {children}
   </section>
@@ -153,7 +153,7 @@ const ShopSettings = () => {
           <Field name="owner" label="Your name" autoComplete="name" prefix={<UserRound size={17} />} value={form.owner} onChange={change} error={errors.owner} hint={user.email} />
         </Card>
 
-        <section className="softShadow divide-y divide-border rounded-3xl bg-primary">
+        <section className="card divide-y divide-border rounded-3xl bg-primary">
           <MenuRow icon={Bell} label="Notifications" detail={unread ? `${unread} new` : 'Order updates'} to="/seller/notifications" />
           <MenuRow icon={KeyRound} label="Change password" onClick={() => setSheet('password')} />
           <MenuRow icon={Moon} label="Dark mode" trailing={<ThemeToggle />} />
@@ -164,7 +164,7 @@ const ShopSettings = () => {
       <AnimatePresence>
         {dirty && (
           <motion.div initial={{ y: 80, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: 80, opacity: 0 }} className="sticky bottom-[4.5rem] z-20 mt-3 px-4 py-3 lg:bottom-0">
-            <div className="softShadow mx-auto flex max-w-3xl items-center gap-2 rounded-2xl bg-primary p-2">
+            <div className="card mx-auto flex max-w-3xl items-center gap-2 rounded-2xl bg-primary p-2">
               <Button variant="outline" size="medium" label="Discard" action={() => { setForm(saved); setErrors({}); }} />
               <Button size="medium" label="Save changes" loading={saving} action={save} className="flex-1" />
             </div>

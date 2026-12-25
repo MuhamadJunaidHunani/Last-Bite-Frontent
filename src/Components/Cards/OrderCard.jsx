@@ -16,7 +16,7 @@ const OrderCard = ({ order }) => {
   const summary = order.items.map((item) => `${item.quantity} × ${item.title}`).join(', ');
 
   return (
-    <MotionLink {...lift} to={`/orders/${order._id}`} className="softShadow block rounded-3xl bg-primary p-4">
+    <MotionLink {...lift} to={`/orders/${order._id}`} className="card block rounded-3xl bg-primary p-4">
       <div className="flex items-center gap-3">
         <Avatar photo={order.seller.logo} name={order.seller.name} emoji={businessType(order.seller.category).emoji} className="h-12 w-12 text-2xl" />
         <div className="min-w-0 flex-1">
